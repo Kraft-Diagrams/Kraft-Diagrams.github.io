@@ -12,11 +12,11 @@ def Weyl_to_Words(EO_type):
     
     # Begin constructing the Weyl coset by making a "jump" array
     weyl_coset = [0 for i in range(2*g)]
-    if EO_type[0] != 0:
+    if EO_type[0] == 0:
         weyl_coset[0] = 1
         
     for i in range(1, 2*g):
-        if EO_type[i] - EO_type[i-1] == 1:
+        if EO_type[i] - EO_type[i-1] == 0:
             weyl_coset[i] = 1
     
     # Now assign numbers to the jump array. Start by assigning spots with
