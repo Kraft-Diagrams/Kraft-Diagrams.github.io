@@ -62,6 +62,25 @@ def Weyl_to_Words(EO_type):
     
     return weyl_coset, words
 
+def is_indecomposable(words):
+    if len(words) > 2:
+        return False
+    if len(words) == 1:
+        word1 = words[0]
+        word2 = word1.replace("F", "X").replace("V", "F").replace("X", "V")
+        for i in range(1, len(word2)):
+            if word1 == word2[i:] + word2[:i]:
+                return True
+        return False
+    if len(words) == 2:
+        word1 = words[0]
+        word2 = words[1]
+        for i in range(1, len(word2)):
+            if word1 == word2[i:] + word2[:i]:
+                return True
+        return False
+    
+
 # Generate information for all possible Elementary Sequences in Ag
 def generate_Ag(g):
     # Store all possible EO Types for this dimension
@@ -89,14 +108,14 @@ def generate_Ag(g):
         HS_Slope = kraft_diagrams.Harashita_Slope(EO_type)
         TL_Slopes = kraft_diagrams.TL_slope(words)
         SSL_Interaction = kraft_diagrams.SSLocus_Interaction(TL_Slopes, HS_Slope)
-        Indecomposable = not kraft_diagrams.is_decomposable(g, words)
+        Indecomposable = is_indecomposable(words)
         
         Ag_data[",".join([str(i) for i in EO_type])] = {"Words":",".join(words), 
                                                         "Weyl_Coset":",".join([str(i) for i in weyl_coset]),
                                                         "HS_Slope":HS_Slope,
                                                         "TL_Slopes":TL_Slopes,
                                                         "SS_Locus_Interaction": SSL_Interaction,
-                                                        "Indecomposible":Indecomposable,
+                                                        "Indecomposable":Indecomposable,
                                                         "Unitary_Signatures":[],
                                                         "Unitary_Indices":[],
                                                         "Unitary_StratumDim":[]}
