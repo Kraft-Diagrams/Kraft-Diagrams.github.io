@@ -1,95 +1,108 @@
 <!DOCTYPE html>
 <html>
-    <style>
-        caption {
-            caption-side: bottom;
-            padding: 10px;
-        }
+<style>
+    caption {
+        caption-side: bottom;
+        padding: 10px;
+    }
 
-        h1 {
-            font-size: 2vw;
-            background: pink;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 3vw;
-            border: 3px solid pink; 
-        }
+    h1 {
+        font-size: 2vw;
+        background: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 3vw;
+        border: 3px solid pink;
+    }
 
-        p, a, select, input {
-            font-size: 0.8vw;
-        }
+    p,
+    a,
+    select,
+    input {
+        font-size: 0.8vw;
+    }
 
-        .container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            font-size: 0.75vw;
-        }
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-size: 0.75vw;
+    }
 
-        .container div {
-            flex: 1; /*grow*/
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            width: 50%;
-        }
+    .container div {
+        flex: 1;
+        /*grow*/
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
 
-        div {
-            vertical-align:top;
-            justify-content: center;
-            align-items: center;
-        }
+    div {
+        vertical-align: top;
+        justify-content: center;
+        align-items: center;
+    }
 
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
+    ul {
+        list-style-type: none;
+        padding: 0;
+    }
 
-        td, th, tr {
-            width: 33%;
-            text-align: center;
-            font-size: 1.1vw;
-            vertical-align: top;
-            border: 1px solid rgb(160 160 160);
-            padding: 8px 10px;
-        }
+    td,
+    th,
+    tr {
+        width: 33%;
+        text-align: center;
+        font-size: 1.1vw;
+        vertical-align: top;
+        border: 1px solid rgb(160 160 160);
+        padding: 8px 10px;
+    }
 
-        table {
-            float: center;
-            vertical-align: top;
-            border-collapse: collapse;
-            border: 2px solid black;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 1rem;
-            letter-spacing: 1px;
-            justify-content: center;
-            align-items: center;
-            margin: auto;
-        }
-    </style>
-    <head>
-        <h1>Stratification Diagrams for (q-2, 2)</h1>
-        <script src="https://d3js.org/d3.v7.min.js"></script>
-    </head>
-    <body>
-        <!-- IMPORT JAVASCRIPT-->
-        <script src="stratification_functions.js"></script>
+    table {
+        float: center;
+        vertical-align: top;
+        border-collapse: collapse;
+        border: 2px solid black;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+    }
 
-        <a href="index.html">Back to the Kraft Diagram Database</a>
+</style>
 
-        <p>
+<head>
+    <h1>Stratification Diagrams for (q-2, 2)</h1>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <!-- IMPORT JAVASCRIPT-->
+    <script src="stratification_functions.js"></script>
+
+    <a href="index.html">Back to the Kraft Diagram Database</a>
+
+    <p>
         Choose a q to display:
         <input type="number" id="q" name="q" min="2" max="20" onchange="draw_stratification_diagram()">
-        </p>
+    </p>
 
-        <div id="add-reset-button"></div>
+    <div id="add-reset-button"></div>
+    <br>
 
-        <div class="container">
-        <div id="draw_diagram" style="vertical-align: top;"></div> 
+    <div class="container">
         <div id="orderings" style="vertical-align: top;"></div>
-        <div>
+    </div>
+    <div class="container">
+        <div id="draw_diagram" style="vertical-align: top;"></div>
+    </div>
 
-    </body>
+</body>
+
 </html>

@@ -953,7 +953,7 @@ async function draw_partial_diagram(clicked_x, clicked_y) {
     // Make the tables for above/below related
     var order_table = document.getElementById("orderings");
     order_table.innerHTML = `
-    <table id="order-table-bruhat">
+    <table id="order-table-bruhat" style="display: inline-block;">
         <tr>
             <th colspan="2">Associated Nodes Via Bruhat Ordering</th>
         </tr>
@@ -966,8 +966,7 @@ async function draw_partial_diagram(clicked_x, clicked_y) {
             <td><ul id="below-bruhat"></ul></td>
         </tr>
     </table>
-    <br><br>
-    <table id = "order-table-closure">
+    <table id="order-table-closure" style="float: right;">
         <tr>
             <th colspan="2">Additional Nodes Associated Via Closure Ordering</th>
         </tr>
