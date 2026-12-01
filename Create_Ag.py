@@ -63,22 +63,31 @@ def Weyl_to_Words(EO_type):
     return weyl_coset, words
 
 def is_indecomposable(words):
+    # If there are more than 2 words, it's decomposable
     if len(words) > 2:
         return False
+    # If there is only 1 word, it's indecomposable
     if len(words) == 1:
-        word1 = words[0]
-        word2 = word1.replace("F", "X").replace("V", "F").replace("X", "V")
-        for i in range(1, len(word2)):
-            if word1 == word2[i:] + word2[:i]:
-                return True
-        return False
-    if len(words) == 2:
-        word1 = words[0]
-        word2 = words[1]
-        for i in range(1, len(word2)):
-            if word1 == word2[i:] + word2[:i]:
-                return True
-        return False
+        return True
+    # If there are two words, it may or may not be indecomposable
+    word1 = words[0]
+    word2 = words[1]
+    
+    """
+    For a multiset of 2 words to be indecomposable, the following has to be true:
+        1. w1 != w1^c
+        2. w1 != any rotation of w1
+    """
+    word1_c = word1.replace("V", "X").replace("F", "V").replace("X", "F")
+    for i in range(0, len(word1)):
+        if word1 == word1_c[i:] + word1_c[:i]:
+            return False
+    for i in range(1, len(word1)):
+        if word1 == word1[i:] + word1[:i]:
+            return False
+    return True
+    
+    
     
 
 # Generate information for all possible Elementary Sequences in Ag
