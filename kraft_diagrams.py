@@ -234,6 +234,18 @@ This function does account for the "runny noses," which look Indecomposable
 but are not.
 """
 def is_decomposable(q, word_list):
+    if len(word_list) == 1:
+        return False
+    if len(word_list) > 2:
+        return True
+    # There must be 2 different words
+    word1_c = word_list[0].replace("V", "X").replace("F", "V").replace("X", "F")
+    word1_c = word1_c[len(word1_c)//2:] + word1_c[:len(word1_c)//2]
+    if word_list[0] == word1_c and len(word1_c) % 4 != 0:
+        return True
+    return False
+    
+    """
     if q % 2 and len(word_list) == 1:
         return False
     elif q % 2:
@@ -241,6 +253,7 @@ def is_decomposable(q, word_list):
     if len(word_list) == 2 and word_list[0].count("F") == word_list[1].count("V") and word_list[0] != word_list[1]:
         return False
     return True
+    """
 
 """
 Function shifted_complement(word)
