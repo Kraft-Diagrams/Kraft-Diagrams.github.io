@@ -71,7 +71,6 @@ def is_indecomposable(words):
         return True
     # If there are two words, it may or may not be indecomposable
     word1 = words[0]
-    word2 = words[1]
     
     """
     For a multiset of 2 words to be indecomposable, the following has to be true:
@@ -88,7 +87,27 @@ def is_indecomposable(words):
     return True
     
     
+# Create diagram from Weyl Group Coset
+def create_diagram(weyl_coset):
+    g = len(weyl_coset)//2
     
+    # Create an emptyt diagram to store
+    diagram = {i:[] for i in range(1, 2*g+1)}
+    # Loop through each element in the Weyl Group Coset
+    for j in range(1, 2*g+1):
+        # F(e_j) = e_{w(j)-g} if w(j) > g
+        # F(e_j) = 0 if w(j) <= g
+        if weyl_coset[j-1] > g:
+            diagram[j].append((weyl_coset[j-1] - g, "F"))
+        
+        # V(e_j) = 0 if j <= g
+        # V(e_j) = e_{w^{-1}(j-g)} if j > g
+        # V(e_{w^{-1}(j-g)})^{-1} = e_j if j > g
+        if j > g:
+            diagram[j].append((weyl_coset[weyl_coset.index(j-g)], "V"))
+            
+    return diagram
+        
 
 # Generate information for all possible Elementary Sequences in Ag
 def generate_Ag(g):
@@ -147,6 +166,11 @@ def generate_Ag(g):
     return Ag_data
 
 if __name__ == "__main__":
+    Weyl_coset, Words = Weyl_to_Words([0, 0, 0, 0, 1, 1, 2, 3, 4, 5])
+    diagram = create_diagram(Weyl_coset)
+    for x in diagram.items():
+        print(x)
+    """
     all_Ag_data = {}
     
     for g in range(1, 11):
@@ -154,3 +178,6 @@ if __name__ == "__main__":
         
     with open("Ag_data.json", "w") as file:
         json.dump(all_Ag_data, file, indent=3)
+    """
+    
+    
