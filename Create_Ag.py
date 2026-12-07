@@ -149,8 +149,13 @@ def generate_Ag(g):
         SSL_Interaction = kraft_diagrams.SSLocus_Interaction(TL_Slopes, HS_Slope)
         Indecomposable = is_indecomposable(words)
         
+        # Weyl Group Coset Complement
+        Weyl_complement = [weyl_coset.index(i+1)+1 for i in range(2*g)]
+        
+        
         Ag_data[",".join([str(i) for i in EO_type])] = {"Words":",".join(words), 
                                                         "Weyl_Coset":",".join([str(i) for i in weyl_coset]),
+                                                        "Weyl_Complement":",".join([str(i) for i in Weyl_complement]),                                                  
                                                         "HS_Slope":HS_Slope,
                                                         "TL_Slopes":TL_Slopes,
                                                         "SS_Locus_Interaction": SSL_Interaction,

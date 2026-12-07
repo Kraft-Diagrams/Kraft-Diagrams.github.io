@@ -91,7 +91,8 @@ async function filter_data() {
                 <th>Dimension q</th>
                 <th>Elementary Sequence</th>
                 <th>Word(s)</th>
-                <th>Weyl Coset</th>
+                <th>Weyl Coset (Left)</th>
+                <th>Weyl Coset (Right)</th>
                 <th>Harashita Slope</th>
                 <th>TL Slope</th>
                 <th>SS Locus</th>
@@ -118,6 +119,7 @@ async function filter_data() {
               <td>[${Elem_Seq}]</td>
               <td>[${Properties.Words.split(",").join(", ")}]</td>
               <td>[${Properties.Weyl_Coset.split(",").join(", ")}]</td>
+              <td>[${Properties.Weyl_Complement.split(",").join(", ")}]</td>
               <td>\(${Properties.HS_Slope.toString().split(",").join("/")}\)</td>
               <td>[${TL}]</td>
               <td>${Properties.SS_Locus_Interaction}</td>
