@@ -36,27 +36,38 @@ def Weyl_to_Words(EO_type):
     weyl_coset = [i-1 for i in weyl_coset]
             
     # Create an indices array so we can keep track of the cycles in the Weyl coset
-    indices = [i for i in range(0, 2*g)]
+    indices = [i for i in range(g, 2*g)]
+    indices.extend([i for i in range(g)])
     
     # Find the cycles in the Weyl Coset, and convert them into words
     words = []
     for i in range(2*g):
         if indices[i] != -1:
+            # Find cycles in the Weyl Group Coset
             temp_path = [indices[i]]
-            while indices[temp_path[-1]] != -1:
-                indices[temp_path[-1]] = -1
-                temp_path.append(weyl_coset[temp_path[-1]])
-            temp_path = [j+1 for j in temp_path[:-1]]
+            cur_index = i
+            while True:
+                temp_path.append(weyl_coset[cur_index])
+                indices[cur_index] = -1
+                try:
+                    cur_index = indices.index(temp_path[-1])
+                except:
+                    break
+            temp_path = temp_path[:-1]
+            
+            # From that cycle, construct the associated word
             word = ""
-            for j in temp_path:
-                if j > g:
-                    word += "V"
-                else:
+            for t in temp_path:
+                if t >= g:
                     word += "F"
-            order_word = [word[i:] + word[:i] for i in range(len(word))]
-            order_word.sort()
-            words.append(order_word[0])
-    
+                else:
+                    word += "V"
+                    
+            # Put the word in lexigraphical order
+            temp_word = [word[i:] + word[:i] for i in range(len(word))]
+            temp_word.sort()
+            words.append(temp_word[0])
+            
     # Bring the Weyl coset back to 1-based indexing
     weyl_coset = [i+1 for i in weyl_coset]
     
@@ -91,7 +102,7 @@ def is_indecomposable(words):
 def create_diagram(weyl_coset):
     g = len(weyl_coset)//2
     
-    # Create an emptyt diagram to store
+    # Create an empty diagram to store
     diagram = {i:[] for i in range(1, 2*g+1)}
     # Loop through each element in the Weyl Group Coset
     for j in range(1, 2*g+1):
@@ -166,11 +177,9 @@ def generate_Ag(g):
     return Ag_data
 
 if __name__ == "__main__":
-    Weyl_coset, Words = Weyl_to_Words([0, 0, 0, 0, 1, 1, 2, 3, 4, 5])
-    diagram = create_diagram(Weyl_coset)
-    for x in diagram.items():
-        print(x)
-    """
+    #Weyl_coset, Words = Weyl_to_Words([0, 0, 0, 0, 1, 1, 2, 3, 4, 5])
+    #diagram = create_diagram(Weyl_coset)
+    
     all_Ag_data = {}
     
     for g in range(1, 11):
@@ -178,6 +187,5 @@ if __name__ == "__main__":
         
     with open("Ag_data.json", "w") as file:
         json.dump(all_Ag_data, file, indent=3)
-    """
     
     
