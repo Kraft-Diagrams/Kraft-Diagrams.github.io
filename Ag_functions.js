@@ -166,3 +166,15 @@ async function filter_data() {
     }
   });
 }
+
+// Code from https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_accordion
+function toggle_accordian(){
+  var acc = document.getElementsByClassName("accordion");
+  acc.classList.toggle("active");
+  var panel = acc.nextElementSibling;
+  if (panel.style.display === "block") {
+    panel.style.display = "none";
+  } else {
+    panel.style.display = "block";
+  }
+}
