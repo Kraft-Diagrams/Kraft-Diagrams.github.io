@@ -1,54 +1,50 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <!-- IMPORT JAVASCRIPT-->
-        <script src="Ag_functions.js"></script>
-        <script src="https://d3js.org/d3.v7.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-        <!-- IMPORT CSS -->
-        <link rel="stylesheet" href="database_style.css">
-    </head>
-    <body>
 
-        <div class="database-nav">
-            <a href="index.html"><b>Unitary Database</b></a>
-            <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
-            <a class="active" href="Ag.html"><b>Ekedahl-Oort Strata Database</b></a>
-        </div>
+<head>
+    <!-- IMPORT JAVASCRIPT-->
+    <script src="Ag_functions.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <!-- IMPORT CSS -->
+    <link rel="stylesheet" href="database_style.css">
+</head>
 
-        <h1>Ekedahl-Oort Strata Database</h1>
+<body>
 
-        <!--
-        <button class="accordion" onClick="toggle_accordian()">Section 2</button>
-        <div class="panel">
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        </div>-->
+    <div class="database-nav">
+        <a href="index.html"><b>Unitary Database</b></a>
+        <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
+        <a class="active" href="Ag.html"><b>Ekedahl-Oort Strata Database</b></a>
+    </div>
 
-        <form id="filter">
-        <p>Sort by Dimension: q 
-        <select name="q_filter" id="q_filter" onchange="filter_data()">
-            <option value="eq" selected="selected">=</option>
-            <option value="le">&le;</option>
-            <option value="ge">&ge;</option>
-        </select>
-        <select name="q" id="q" onchange="filter_data()">
-            <option value="all">All q</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5" selected="selected">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
-        </select>
+    <h1>Ekedahl-Oort Strata Database</h1>
+
+    <form id="filter">
+        <p>Sort by Dimension: q
+            <select name="q_filter" id="q_filter" onchange="filter_data()">
+                <option value="eq" selected="selected">=</option>
+                <option value="le">&le;</option>
+                <option value="ge">&ge;</option>
+            </select>
+            <select name="q" id="q" onchange="filter_data()">
+                <option value="all">All q</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5" selected="selected">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+            </select>
         </p>
 
         <p>
-        Indecomposable?
-        <input type="checkbox" id="Indecomposable" onchange="filter_data()"> <b>Note: This may be incorrect.</b>
+            Indecomposable?
+            <input type="checkbox" id="Indecomposable" onchange="filter_data()"> <b>Note: This may be incorrect.</b>
         </p>
 
         <p>
@@ -61,7 +57,7 @@
                 <option value="Not Contained">Not Contained</option>
             </select>
         </p>
-        
+
         <!--
         <p>
         Display Kraft Diagrams:
@@ -74,15 +70,109 @@
         </p>
         -->
 
-        <p><input type="reset" onclick="filter_data()"/></p>
-        </form>
+        <p><input type="reset" onclick="filter_data()" /></p>
+    </form>
 
-        <!-- Create a table to store all of the strata information -->
-        <table id="strata">
-            <thead id="strata-head">
-            </thead>
-            <tbody id="strata-body">
-            </tbody>
+    <details name="faq">
+        <summary>View Weyl Group Coset Conventions</summary>
+        <table id="conventions">
+           <thead>
+                <th>Resource</th>
+                <th>Convention</th>
+                <th>Coset Rep.</th>
+                <th>Jump Assignment on EO Type</th>
+           </thead>
+           <tbody>
+                <tr>
+                    <td>[<a href="https://arxiv.org/abs/alg-geom/9605011">vdG99</a>]</td>
+                    <td>Covariant</td>
+                    <td>Right (\(w^{-1}\))</td>
+                    <td>\(v(i) : 0\)</td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/abs/math/0412272">EvdG10</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Right</td>
+                    <td>\(f(i) : 0\)</td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/17113/JAG16-1.pdf">Har07</a>]</td>
+                    <td>Covariant</td>
+                    <td>Right</td>
+                    <td>\(v(i) : 0\)</td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://www.math.colostate.edu/~pries/Preprints/00DecPreprints/08groupschemeconm1007.pdf">Pri06</a>]</td>
+                    <td>Covariant</td>
+                    <td>Right</td>
+                    <td>\(v(i) : 0\)</td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/abs/2010.15160">PU21</a>]</td>
+                    <td>Contravariant</td>
+                    <td>-</td>
+                    <td>\(f(i) : 0\)</td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://www.math.ru.nl/~bmoonen/Papers/gsas.pdf">Moo01</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left (\(w\))</td>
+                    <td>\(f(i) : 0 \iff \eta (i) : 1\) </td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://mcgill.scholaris.ca/server/api/core/bitstreams/fe210ee6-c673-4696-b708-e5d04a079d83/content">Woo16</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left</td>
+                    <td>\(f(i) : 0 : \eta (i) : 1\) </td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/abs/2202.08050">Moo22</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left</td>
+                    <td>\(f(i) : 0\) </td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/abs/2606.16882">ABF<sup>+</sup>26a</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left</td>
+                    <td>\(f(i) : 0 \iff \eta (i) : 1\) </td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/abs/2610.22036">ABG<sup>+</sup>26</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left</td>
+                    <td>\(f(i) : 0 \iff \eta (i) : 1\) </td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/html/2507.19708v1">ABF<sup>+</sup>25b</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left</td>
+                    <td>\(f(i) : 0 \iff \eta (i) : 1\) </td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/abs/2405.04464">ABF<sup>+</sup>24</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left</td>
+                    <td>\(f(i) : 0 \iff \eta (i) : 1\) </td>
+                </tr>
+                <tr>
+                    <td>[<a href="https://arxiv.org/html/2510.01090v1">ABF<sup>+</sup>25a</a>]</td>
+                    <td>Contravariant</td>
+                    <td>Left</td>
+                    <td>\(f(i) : 0 \iff \eta (i) : 1\) </td>
+                </tr>
+           </tbody>
         </table>
-    </body>
+    </details>
+    <br>
+
+    <!-- Create a table to store all of the strata information -->
+    <table id="strata">
+        <thead id="strata-head">
+        </thead>
+        <tbody id="strata-body">
+        </tbody>
+    </table>
+</body>
+
 </html>

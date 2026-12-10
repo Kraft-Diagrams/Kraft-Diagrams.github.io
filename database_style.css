@@ -89,7 +89,7 @@
            color: rgb(0, 0, 0);
        }
 
-       .accordion {
+       details {
            background-color: pink;
            color: #000000;
            cursor: pointer;
@@ -102,14 +102,8 @@
            transition: 0.4s;
        }
 
-       .active,
-       .accordion:hover {
-           background-color: rgb(255, 156, 173);
-       }
-
-       .panel {
-           padding: 0 18px;
-           display: none;
-           background-color: white;
-           overflow: hidden;
+       summary {
+        color: black;
+        font-size: 1rem;
+        font-family: Arial, Helvetica, sans-serif;
        }
