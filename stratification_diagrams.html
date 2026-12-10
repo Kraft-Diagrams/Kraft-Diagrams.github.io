@@ -6,23 +6,6 @@
         padding: 10px;
     }
 
-    h1 {
-        font-size: 2vw;
-        background: pink;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 3vw;
-        border: 3px solid pink;
-    }
-
-    p,
-    a,
-    select,
-    input {
-        font-size: 0.8vw;
-    }
-
     .container {
         display: flex;
         justify-content: center;
@@ -78,15 +61,22 @@
 </style>
 
 <head>
-    <h1>Stratification Diagrams for (q-2, 2)</h1>
     <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="database_style.css">
 </head>
 
 <body>
     <!-- IMPORT JAVASCRIPT-->
     <script src="stratification_functions.js"></script>
 
-    <a href="index.html">Back to the Kraft Diagram Database</a>
+    <div class="database-nav">
+        <a href="index.html"><b>Unitary Database</b></a>
+        <a class="active" href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
+        <a href="Ag.html"><b>Non-Unitary Database (\(A_g\))</b></a>
+    </div>
+
+    <h1>Stratification Diagrams for (q-2, 2)</h1>
 
     <p>
         Choose a q to display:

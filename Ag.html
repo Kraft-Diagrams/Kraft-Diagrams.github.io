@@ -1,80 +1,22 @@
 <!DOCTYPE html>
 <html>
-    <style>
-       th, td {
-        border: 1px solid rgb(160 160 160);
-        padding: 8px 10px;
-        }
-
-        p, select, a, input[type=checkbox], input[type=reset], input[type=number] {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 1rem;
-        }
-
-        th[scope="row"] {
-            background-color: white;
-        }
-
-        td {
-            text-align: center;
-        }
-
-        tr:nth-of-type(even) {
-            background-color: rgb(245, 213, 219);
-        }
-        tr:nth-of-type(odd) {
-            background-color: rgb(255, 255, 255);
-        }
-
-        table {
-            border-collapse: collapse;
-            border: 2px solid black;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 1rem;
-            letter-spacing: 1px;
-            justify-content: center;
-            align-items: center;
-            margin: auto;
-        }
-
-        h1 {
-            font-size: 2.5vw;
-            background: pink;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 3vw;
-            border: 3px solid pink; 
-            font-family: Arial, Helvetica, sans-serif;
-        }
-        h2 {
-            font-size: 1.5vw;
-            background: pink;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 3vw;
-            border: 3px solid pink; 
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-    </style>
     <head>
-        <h1>Kraft Diagram Database (\(A_g\))</h1>
-
         <!-- IMPORT JAVASCRIPT-->
         <script src="Ag_functions.js"></script>
         <script src="https://d3js.org/d3.v7.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+        <!-- IMPORT CSS -->
+        <link rel="stylesheet" href="database_style.css">
     </head>
     <body>
-        <a href="index.html">Back to Home</a>
-        <br>
-        <a href="stratification_diagrams.html">Check out the Stratification Diagram Page!</a>
+
+        <div class="database-nav">
+            <a href="index.html"><b>Unitary Database</b></a>
+            <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
+            <a class="active" href="Ag.html"><b>Non-Unitary Database (\(A_g\))</b></a>
+        </div>
+
+        <h1>Unitary Database (\(A_g\))</h1>
 
         <form id="filter">
         <p>Sort by Dimension: q 
