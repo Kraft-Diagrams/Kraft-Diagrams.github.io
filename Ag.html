@@ -73,8 +73,25 @@
         <p><input type="reset" onclick="filter_data()" /></p>
     </form>
 
-    <details name="faq">
+    <details>
         <summary>View Weyl Group Coset Conventions</summary>
+        <div style="width:20%; float:left">
+            <p>Covariant:</p>
+            <ul>
+                <li>\(v(i) = \dim v(N_i)\)</li>
+                <li>\(V, F^{-1}\)</li>
+                <li>\([v_1, \dots, v_g, v_{g+1}, \dots, v_{2g}]\)</li>
+            </ul>
+        </div>
+        <div style="width:20%; float:left">
+            <p>Contravariant:</p>
+            <ul>
+                <li>\(f(i) = \dim f(N_i)\)</li>
+                <li>\(F, V^{-1}\)</li>
+                <li>\([f_1, \dots, f_g, f_{g+1}, \dots, f_{2g}]\)</li>
+            </ul>
+        </div>
+        <div style="width: 100%; float: center;">
         <table id="conventions">
            <thead>
                 <th>Resource</th>
@@ -163,6 +180,7 @@
                 </tr>
            </tbody>
         </table>
+        </div>
     </details>
     <br>
 
