@@ -1,3 +1,5 @@
+draw_stratification_diagram();
+
 // Grab, parse, and return the information from the JSON file
 async function getData() {
     const response = await fetch("All_Strata.json");
@@ -7,6 +9,9 @@ async function getData() {
 }
 
 async function draw_stratification_diagram() {
+
+    // Get the data we'll be filtering
+    var strata = await getData();
 
     var add_button = document.getElementById("add-reset-button");
     add_button.innerHTML  = "";
@@ -22,9 +27,6 @@ async function draw_stratification_diagram() {
     div.innerHTML = "";
     var order_table = document.getElementById("orderings");
     order_table.innerHTML = "";
-
-    // Get the data we'll be filtering
-    var strata = await getData();
 
     // Filter elements based on signature (q-2, 2)
     var filtered_strata = strata.filter(function (element) {

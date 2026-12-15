@@ -97,7 +97,7 @@ async function filter_data() {
                 <th>TL Slope</th>
                 <th>SS Locus</th>
                 <th>Indecomposable</th>
-                <th>Associated Unitary Stratum</th>
+                <th>Associated Unitary Strata</th>
                 <tr>`;
   table_head.insertAdjacentHTML("beforeend", head_row);
 
