@@ -3,7 +3,7 @@
 
 <head>
     <!-- IMPORT JAVASCRIPT-->
-    <script src="Ag_functions.js"></script>
+    <script src="EO_Strata_Database_functions.js"></script>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <!-- IMPORT CSS -->
@@ -56,6 +56,11 @@
                 <option value="Intersects">Intersects</option>
                 <option value="Not Contained">Not Contained</option>
             </select>
+        </p>
+
+        <p>
+        Display Associated Unitary Strata:
+        <input type="checkbox" id="display_unitary" onchange="filter_data()">
         </p>
 
         <!--

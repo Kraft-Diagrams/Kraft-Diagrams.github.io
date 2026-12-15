@@ -87,8 +87,10 @@ async function filter_data() {
     }),
   );
 
+  var draw_unitary = document.getElementById("display_unitary").checked;
+
   var head_row = String.raw`<tr>
-                <th>Dimension q</th>
+                <th>Dimension \(q\)</th>
                 <th>Elementary Sequence</th>
                 <th>Word(s)</th>
                 <th>Weyl Coset (Left)</th>
@@ -96,9 +98,12 @@ async function filter_data() {
                 <th>Harashita Slope</th>
                 <th>TL Slope</th>
                 <th>SS Locus</th>
-                <th>Indecomposable</th>
-                <th>Associated Unitary Strata</th>
-                <tr>`;
+                <th>Indecomposable</th>`;
+
+  if (draw_unitary){
+    head_row += `<th>Associated Unitary Strata</th>`;
+  }
+  head_row +=`</tr>`;
   table_head.insertAdjacentHTML("beforeend", head_row);
 
   // Fill in the table
@@ -124,30 +129,33 @@ async function filter_data() {
               <td>[${TL}]</td>
               <td>${Properties.SS_Locus_Interaction}</td>
               <td>${String(Properties.Indecomposable).charAt(0).toUpperCase() + String(Properties.Indecomposable).slice(1)}</td>`;
-    if (Properties.Unitary_Signatures.length == 0) {
-      table_row += String.raw`
-              <td></td>
-            </tr>`;
-      table_body.insertAdjacentHTML("beforeend", table_row);
-      MathJax.typeset();
-    } else {
-      var strata_id = "EO--".concat(Elem_Seq.split(", ").join("-"));
-      table_row += String.raw`
-              <td><table>
-                <thead>
-                  <th>Signature</th>
-                  <th>\(\gamma\) Indices</th>
-                  <th>Stratum Dimension</th>
-                </thead>
-                <tbody id="${strata_id}-associated">
-                </tbody>
-              </table></td>
-              <tr>`;
-      
-      table_row += `</tr>`;
-      table_body.insertAdjacentHTML("beforeend", table_row);
-      MathJax.typeset();
+    if (draw_unitary){
+      if (Properties.Unitary_Signatures.length == 0) {
+        table_row += String.raw`
+                <td></td>`;
+        table_body.insertAdjacentHTML("beforeend", table_row);
+        MathJax.typeset();
+      } else {
+        var strata_id = "EO--".concat(Elem_Seq.split(", ").join("-"));
+        table_row += String.raw`
+                <td><table>
+                  <thead>
+                    <th>Signature</th>
+                    <th>\(\gamma\) Indices</th>
+                    <th>Stratum Dimension</th>
+                  </thead>
+                  <tbody id="${strata_id}-associated">
+                  </tbody>
+                </table></td>
+                <tr>`;
+      }
+    }
 
+    table_row += `</tr>`;
+    table_body.insertAdjacentHTML("beforeend", table_row);
+    MathJax.typeset();
+
+    if (draw_unitary){
       // Fill in associated strata
       for (var i = 0; i < Properties.Unitary_Signatures.length; i++) {
         var associated_body = document.getElementById(
