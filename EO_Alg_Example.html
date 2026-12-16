@@ -36,22 +36,24 @@
         From these examples, a pattern will start to emerge which will generalize over any number of words.
     </p>
 
-    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;"><u>Example #1: A Stratum With One Word</u></h2>
+    <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #1: A Stratum With One Word</u></h2>
     <p>
         Assume we are looking at the stratum \(\lambda_3, q = 5\).
         The Kraft Diagram associated with this stratum is:
     </p>
     <div id="One_Word" style="width: 600px;"></div>
-    <p>If we reorganized the nodes into a cycle graph, it would look like:</p>
+
+    <p>Assign the purple edges the label \(\tt V\) and the orange edges the label \(\tt F\).<br>
+       We can traverse the graph starting with a node in the right column - in this case, \((2, 1)\) -  by the \({\tt V}^{-1}\) and \(\tt F\) edges. <br>
+       Doing this will generate the word \({\tt VFVVVFVFFF}\). We also assign each letter in the word an index value betwen 0 and \(2q-1\).</p>
+    <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\({\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9}\)</p>
+    <p>If we reorganized the nodes into a cycle graph to match the word, it would look like:</p>
     <div id="One_Word2" style="width: 600px;"></div>
-    <p>Finally, if we relabel to nodes into a programming-friendly format, we get:</p>
+    <p>Note that to find the EO Type, we do not need to preserve the unitary structure of the graph.<br><br>
+        Finally, if we relabel to nodes into a programming-friendly format, we get:</p>
     <div id="One_Word3" style="width: 600px;"></div>
 
-    <p>Traversing the graph in the order of its node labels, we can assign "\(\tt V\)"s to the purple edges, and "\(\tt F\)"s to the orange edges, which generates the word \({\tt VFVVVFVFFF}\). We also assign it letter in the word an index value betwen 0 and \(2q-1\).</p>
-
-    <p style="padding: 25px; font-size: 1.25rem;">\({\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\({\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9}\)</p>
-
-    <p style="padding: 5px; font-size: 1.25rem;"><b>Step #1: Create the Memoization Table, \(\tt EO\_Table\)</b></p>
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #1: Create the Memoization Table, \(\tt EO\_Table\)</b></p>
 
     <p>Now, we create a table containing \(2q+1\) rows, and \(3\) columns. Since \(q=5\) in this example, our table will have 11 rows. Each row will contain the values \([-1, {\tt None}, 0]\) by default.
         <table style="align-items: left; display: block; padding: 10px; border: none;">
@@ -122,14 +124,14 @@
 
     <p>Each row in the above table, which we will refer to as \(\tt EO\_Table\) corresponds to a different \(N_k\), or set of \(k\) nodes. Note that \(|N_k| = k\).<br>
     The columns are as follows:
-    <ul>
-        <li>- The first column, labelled \(|V(N_k)|\), will contain the number of nodes in \(N_k\) after \(V\) is applied to it. By default, this is set to \(-1\) to indicate this spot in the table has not yet been visited.</li>
-        <li>- The second column, labelled \(N_k\), will contain the labels of the nodes in \(N_k\). By default, this is set to \(\tt None\) to indicate this spot in the table has not yet been visited.</li>
-        <li>- The third column, labelled \(|F^{-1}(N_k)|\), will contain the number of nodes in \(N_k\) after \(F^{-1}\) is applied to it. By default, this is set to 0 to indicate this spot in the table has not yet been visited.</li>
+    <ul style="padding-left: 20px;">
+        <li>The first column, labelled \(|V(N_k)|\), will contain the number of nodes in \(N_k\) after \(V\) is applied to it. By default, this is set to \(-1\) to indicate this spot in the table has not yet been visited.</li>
+        <li>The second column, labelled \(N_k\), will contain the labels of the nodes in \(N_k\). By default, this is set to \(\tt None\) to indicate this spot in the table has not yet been visited.</li>
+        <li>The third column, labelled \(|F^{-1}(N_k)|\), will contain the number of nodes in \(N_k\) after \(F^{-1}\) is applied to it. By default, this is set to 0 to indicate this spot in the table has not yet been visited.</li>
     </ul>
     </p>
 
-    <p style="padding: 5px; font-size: 1.25rem;"><b>Step #2: Fill in the Boundary Conditions</b></p>
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #2: Fill in the Boundary Conditions</b></p>
 
     <p>We know that \(N_0\) must be the empty set, as for all \(N_k\), \(k\) refers to the cardinality of that set. \(V(N_0) = N_0\), and \(F^{-1}(N_0) = N_q\).<br>
     Similarly, we know that \(N_{2q}\) must contain all nodes in the diagram. We also know that \(F^{-1}(N_{2q}) = N_{2q}\) and \(V(N_{2q}) = N_q\).<br>
@@ -200,18 +202,35 @@
         </table>
     </p>
 
-    <p style="padding: 5px; font-size: 1.25rem;"><b>Step #3: Find \(N_q\)</b></p>
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #3: Find \(N_q\)</b></p>
 
     <p>\(N_q\) is the set of all nodes that are the target node of a \(\tt V\) edge. Looking back at our word/node labelling mentioned before:</p>
 
-    <p style="padding: 25px; font-size: 1.25rem;">\({\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\({\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9}\)</p>
+    <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt W: \quad\quad V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\({\tt i: \quad\quad0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9}\)</p>
 
-    <p>We can see that the nodes in \(\)</p>
+    <p>We can see that the nodes in \(N_q\) are the nodes with labels \(1, 3, 4, 5, 7\). Or, in other words, the indices \(\tt i\) in which \(\tt W_{i-1} = "{\tt V}"\), accounting for wrap-around.</p>
 
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #4: Begin recursing with \(N_q\)</b></p>
 
-    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;"><u>Example #2: A Stratum With Two Words</u></h2>
+    <p> We now being the recursive process, starting with \(N_q\). How this process works is, for any \(N_k\), we:
+        <ol type="1" style="padding-left: 20px;">
+            <li>Check to see if row \(k\) in the \(\tt EO\_Table\) has been visiting by checking if \(\tt EO\_Table[k][1] == None\)</li>
+            <ol type="a" style="padding-left: 40px;">
+                <li>If this row has been visited, \(\tt return\)/stop recursing.</li>
+                <li>If this row has not been visited, continue.</li>
+            </ol>
+            <li>Set \(\tt EO\_Table[k][1] = N_k\)</li>
+            <li>Compute \(V(N_k) = N_k \cap N_q \cap \{(i-1)\%\ell(W)\}\). <b>Note:</b> We will come back to this later.</li>
+            <ol type="a" style="padding-left: 40px;">
+                <li>Set \(\tt EO\_Table[k][0] = |V(N_k)|\)</li>
+                <li>Recursively call this algorithm on \(\tt V(N_k)\)</li>
+            </ol>
+        </ol>
+    </p>
 
-    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;"><u>Example #3: A Stratum With Three Words</u></h2>
+    <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #2: A Stratum With Two Words</u></h2>
+
+    <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #3: A Stratum With Three Words</u></h2>
 
     <script>
         draw_example1();

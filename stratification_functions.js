@@ -964,8 +964,8 @@ async function draw_partial_diagram(clicked_x, clicked_y) {
             <td>Below (${clicked_x}, ${clicked_y})</td>
         </tr>
         <tr>
-            <td><ul id="above-bruhat"></ul></td>
-            <td><ul id="below-bruhat"></ul></td>
+            <td><ul id="above-bruhat" style="list-style-type: none;"></ul></td>
+            <td><ul id="below-bruhat" style="list-style-type: none;"></ul></td>
         </tr>
     </table>
     <table id="order-table-closure" style="float: right;">
