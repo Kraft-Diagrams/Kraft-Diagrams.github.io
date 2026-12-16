@@ -14,7 +14,7 @@
 <body>
 
     <div class="database-nav">
-        <a class="active" href="index.html"><b>Unitary Database</b></a>
+        <a href="index.html"><b>Unitary Database</b></a>
         <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
         <a href="EO_Strata_Database.html"><b>Ekedahl-Oort Strata Database</b></a>
     </div>
@@ -36,7 +36,7 @@
         From these examples, a pattern will start to emerge which will generalize over any number of words.
     </p>
 
-    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;">Example #1: A Stratum With One Word</h2>
+    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;"><u>Example #1: A Stratum With One Word</u></h2>
     <p>
         Assume we are looking at the stratum \(\lambda_3, q = 5\).
         The Kraft Diagram associated with this stratum is:
@@ -47,14 +47,171 @@
     <p>Finally, if we relabel to nodes into a programming-friendly format, we get:</p>
     <div id="One_Word3" style="width: 600px;"></div>
 
-    <p>Traversing the graph in the order of its node labels, we can assign "V"s to the purple edges, and "F"s to the orange edges, which generates the word \({\tt VFVVVFVFFF}\). We also assign it letter in the word an index value betwen 0 and \(2q-1\).</p>
+    <p>Traversing the graph in the order of its node labels, we can assign "\(\tt V\)"s to the purple edges, and "\(\tt F\)"s to the orange edges, which generates the word \({\tt VFVVVFVFFF}\). We also assign it letter in the word an index value betwen 0 and \(2q-1\).</p>
 
-    <p style="padding: 50px; font-size: 1.25rem;">\({\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\({\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9}\)</p>
+    <p style="padding: 25px; font-size: 1.25rem;">\({\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\({\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9}\)</p>
 
-    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;">Example #2: A Stratum With Two Words</h2>
+    <p style="padding: 5px; font-size: 1.25rem;"><b>Step #1: Create the Memoization Table, \(\tt EO\_Table\)</b></p>
 
-    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;">Example #3: A Stratum With Three Words
-    </h2>
+    <p>Now, we create a table containing \(2q+1\) rows, and \(3\) columns. Since \(q=5\) in this example, our table will have 11 rows. Each row will contain the values \([-1, {\tt None}, 0]\) by default.
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Each row in the above table, which we will refer to as \(\tt EO\_Table\) corresponds to a different \(N_k\), or set of \(k\) nodes. Note that \(|N_k| = k\).<br>
+    The columns are as follows:
+    <ul>
+        <li>- The first column, labelled \(|V(N_k)|\), will contain the number of nodes in \(N_k\) after \(V\) is applied to it. By default, this is set to \(-1\) to indicate this spot in the table has not yet been visited.</li>
+        <li>- The second column, labelled \(N_k\), will contain the labels of the nodes in \(N_k\). By default, this is set to \(\tt None\) to indicate this spot in the table has not yet been visited.</li>
+        <li>- The third column, labelled \(|F^{-1}(N_k)|\), will contain the number of nodes in \(N_k\) after \(F^{-1}\) is applied to it. By default, this is set to 0 to indicate this spot in the table has not yet been visited.</li>
+    </ul>
+    </p>
+
+    <p style="padding: 5px; font-size: 1.25rem;"><b>Step #2: Fill in the Boundary Conditions</b></p>
+
+    <p>We know that \(N_0\) must be the empty set, as for all \(N_k\), \(k\) refers to the cardinality of that set. \(V(N_0) = N_0\), and \(F^{-1}(N_0) = N_q\).<br>
+    Similarly, we know that \(N_{2q}\) must contain all nodes in the diagram. We also know that \(F^{-1}(N_{2q}) = N_{2q}\) and \(V(N_{2q}) = N_q\).<br>
+    Therefore, we update the table accordingly.
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p style="padding: 5px; font-size: 1.25rem;"><b>Step #3: Find \(N_q\)</b></p>
+
+    <p>\(N_q\) is the set of all nodes that are the target node of a \(\tt V\) edge. Looking back at our word/node labelling mentioned before:</p>
+
+    <p style="padding: 25px; font-size: 1.25rem;">\({\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\({\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9}\)</p>
+
+    <p>We can see that the nodes in \(\)</p>
+
+
+    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;"><u>Example #2: A Stratum With Two Words</u></h2>
+
+    <h2 style="align-items: left; display: block; padding: 5px; height: 1vw;"><u>Example #3: A Stratum With Three Words</u></h2>
 
     <script>
         draw_example1();
@@ -169,45 +326,45 @@
 
             // Put 10 nodes uniformly in a circle
             svg2.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 1)`);
+            svg2.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 4)`);
             
-            svg2.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 120).attr("y2", 102).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg2.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg2.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 2)`);
+            svg2.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 4)`);
             
-            svg2.append("line").attr("x1", 105).attr("x2", 75).attr("y1", 156).attr("y2", 202).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg2.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg2.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 2)`);
+            svg2.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 5)`);
         
-            svg2.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 330).attr("y2", 275).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg2.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg2.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 3)`);
+            svg2.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 5)`);
         
-            svg2.append("line").attr("x1", 107).attr("x2", 75).attr("y1", 440).attr("y2", 400).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg2.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg2.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 5)`);
+            svg2.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 3)`);
         
-            svg2.append("line").attr("x1", 220).attr("x2", 168).attr("y1", 500).attr("y2", 480).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg2.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg2.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 5)`);
+            svg2.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 2)`);
         
-            svg2.append("line").attr("x1", 280).attr("x2", 334).attr("y1", 500).attr("y2", 480).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg2.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg2.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 4)`);
+            svg2.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 2)`);
 
-            svg2.append("line").attr("x1", 425).attr("x2", 398).attr("y1", 390).attr("y2", 438).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg2.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg2.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 4)`);
+            svg2.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 1)`);
 
-            svg2.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 330).attr("y2", 277).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg2.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg2.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 3)`);
+            svg2.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 1)`);
 
-            svg2.append("line").attr("x1", 430).attr("x2", 400).attr("y1", 208).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg2.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg2.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svg2.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(1, 1)`);
+            svg2.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`(2, 3)`);
 
-            svg2.append("line").attr("x1", 340).attr("x2", 290).attr("y1", 120).attr("y2", 100).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg2.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
 
             // Figure 3 for Example #1
             let ex1_3 = d3.select(`#One_Word3`);
@@ -254,43 +411,43 @@
             svg3.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`0`);
             
-            svg3.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 120).attr("y2", 102).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg3.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg3.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`1`);
             
-            svg3.append("line").attr("x1", 105).attr("x2", 75).attr("y1", 156).attr("y2", 202).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg3.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg3.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`2`);
         
-            svg3.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 330).attr("y2", 275).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg3.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg3.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`3`);
         
-            svg3.append("line").attr("x1", 107).attr("x2", 75).attr("y1", 440).attr("y2", 400).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg3.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg3.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`4`);
         
-            svg3.append("line").attr("x1", 220).attr("x2", 168).attr("y1", 500).attr("y2", 480).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg3.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg3.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`5`);
         
-            svg3.append("line").attr("x1", 280).attr("x2", 334).attr("y1", 500).attr("y2", 480).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg3.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg3.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`6`);
 
-            svg3.append("line").attr("x1", 425).attr("x2", 398).attr("y1", 390).attr("y2", 438).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg3.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svg3.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`7`);
 
-            svg3.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 330).attr("y2", 277).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg3.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg3.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`8`);
 
-            svg3.append("line").attr("x1", 430).attr("x2", 400).attr("y1", 208).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg3.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svg3.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
             svg3.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`);
 
-            svg3.append("line").attr("x1", 340).attr("x2", 290).attr("y1", 120).attr("y2", 100).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg3.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
         } // End Example #1
     </script>
 </body>
