@@ -49,7 +49,7 @@ async function filter_data() {
     filtered_strata = filtered_strata.filter(function (element) {
         var sd = Number(document.getElementById("StratumDim").value);
         var comp_sd = document.getElementById("sd_filter").value;
-
+        console.log(sd, comp_sd)
         if (sd == -1) {
             return true;
         }
@@ -57,11 +57,11 @@ async function filter_data() {
             if (Number(element.StratumDim) == sd) {
                 return true;
             }
-        } else if (comp_q == "le") {
+        } else if (comp_sd == "le") {
             if (Number(element.StratumDim) <= sd) {
                 return true;
             }
-        } else if (comp_q == "ge") {
+        } else if (comp_sd == "ge") {
             if (Number(element.StratumDim) >= sd) {
                 return true;
             }
