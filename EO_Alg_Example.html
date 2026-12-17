@@ -17,6 +17,7 @@
         <a href="index.html"><b>Unitary Database</b></a>
         <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
         <a href="EO_Strata_Database.html"><b>Ekedahl-Oort Strata Database</b></a>
+        <a class="active" href="EO_Alg_Example.html"><b>EO Type Algorithm Example</b></a>
     </div>
 
     <h1>EO Type Algorithm Example</h1>
@@ -29,8 +30,8 @@
     </p>
     <ul>
         <li>- A stratum corresponding to only one word</li>
-        <li>- A stratum corresponding to two words</li>
-        <li>- A stratum corresponding to three words</li>
+        <li>- A stratum corresponding to two words (Not Done)</li>
+        <li>- A stratum corresponding to three words (Not Done)</li>
     </ul>
     <p>
         From these examples, a pattern will start to emerge which will generalize over any number of words.
@@ -220,7 +221,7 @@
                 <li>If this row has not been visited, continue.</li>
             </ol>
             <li>Set \(\tt EO\_Table[k][1] = N_k\)</li>
-            <li>Compute \(V(N_k) = N_k \cap N_q \cap \{(i-1)\%\text{len}(W) : i \in N_k\} \). <b>Note:</b> We will come back to this later.</li>
+            <li>Compute \(V(N_k) = N_k \cap N_q \cap \{(i+1)\%\text{len}(W) : i \in N_k\} \). <b>Note:</b> We will come back to this later.</li>
             <ol type="a" style="padding-left: 40px;">
                 <li>Set \(\tt EO\_Table[k][0] = |V(N_k)|\)</li>
                 <li>Recursively call this algorithm on \(\tt V(N_k)\)</li>
@@ -253,19 +254,19 @@
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt W: \quad\quad \textcolor{lightgrey}{V}\quad F\quad \textcolor{lightgrey}{V}\quad V\quad V\quad F\quad \textcolor{lightgrey}{V}\quad F\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}}\)<br>\({\tt i: \quad\quad\textcolor{lightgrey}{0}\quad 1\quad \textcolor{lightgrey}{2}\quad 3\quad 4\quad 5\quad \textcolor{lightgrey}{6}\quad 7\quad \textcolor{lightgrey}{8}\quad \textcolor{lightgrey}{9}}\)</p>
 
-    <p>A.k.a., all indices \(\tt i\) such that \(\tt W[i-1] = "V"\). <b>Note: Assume \(\tt i-1\) accounts for wrap-around, meaning \(\tt i-1 = (i-1 + \text{len}(W)) \% \text{len}(W)\).</b></p>
+    <p>A.k.a., all indices \(\tt i+1\) such that \(\tt W[i] = "V"\). <b>Note: Assume \(\tt i+1\) accounts for wrap-around, meaning \(\tt i+1 == (i+1) \% \text{len}(W)\).</b></p>
     
     <p>If we were to repeat the process of apply \(V\) to \(N_5\), the process is similar. The nodes in \(V(N_5)\) are all nodes \(\tt i\) such that:
         <ul style="padding-left: 20px;">
             <li>\(\tt i\) is in the current set of nodes, \(N_k\) (Currently, \(k = 5\))</li>
             <li>\(\tt i\) is at the tail end of a \(\tt V\) edge, so \(i \in N_q\) (in this case, \(q = 5\))</li>
-            <li>The node \(\tt i - 1\) must also be in the current set, \(N_k\), otherwise the \(\tt i\) would be be at the tail end of a \(\tt V\) edge. <br>
-                Taking the intersection of \(\{(i - 1): i \in N_k\}\) and \(N_k\) will give us these nodes.</li>
+            <li>The node \(\tt i + 1\) must also be in the current set, \(N_k\), otherwise the \(\tt i+1\) couldn't be at the tail end of a \(\tt V\) edge. <br>
+                Taking the intersection of \(\{(i + 1): i \in N_k\}\) and \(N_q\) will give us these nodes.</li>
         </ul>
     </p>
     
-    <p>This is how we get the equation \(V(N_k) = N_k \cap N_q \cap \{i-1 : i \in N_k\}\).<br>
-    Applying this equation to \(N_5 = \{1, 3, 4, 5, 7\}\), we get \(V(N_5) = N_2 = \{4, 5\}\).</p>
+    <p>This is how we get the equation \(V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\).<br>
+    Applying this equation to \(N_5 = \{1, 3, 4, 5, 7\}\), we get \(V(N_5) = \{1, 3, 4, 5, 7\} \cap \{1, 3, 4, 5, 7\} \cap \{2, 4, 5, 6, 8\} = \{4, 5\} = N_2\).</p>
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt W: \quad\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{V}\quad V\quad F\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}}\)<br>\({\tt i: \quad\quad\textcolor{lightgrey}{0}\quad \textcolor{lightgrey}{1}\quad \textcolor{lightgrey}{2}\quad \textcolor{lightgrey}{3}\quad 4\quad 5\quad \textcolor{lightgrey}{6}\quad \textcolor{lightgrey}{7}\quad \textcolor{lightgrey}{8}\quad \textcolor{lightgrey}{9}}\)</p>
 
@@ -290,7 +291,7 @@
     </p>
 
     <p>Essentially, we want to keep all of our current nodes, get back all of our \(\tt V\) nodes, and add all nodes \(\tt i+1\) that connect to a node in \(N_k\) via an \(\tt F\) edge.<br>
-    So, in the case of \(N_5\), we get \(F^{-1}(N_5) = N_5 \cup N_5 \cup \{i+1 \% \text{len}(W) : i \in N_5\} = \{1, 3, 4, 5, 7\} \cup \{2, 4, 5, 6, 8\} = \{1, 2, 3, 4, 5, 6, 7, 8\} = N_8\)
+    So, in the case of \(N_5\), we get \(F^{-1}(N_5) = N_5 \cup N_5 \cup \{(i+1) \% \text{len}(W) : i \in N_5\} = \{1, 3, 4, 5, 7\} \cup \{2, 4, 5, 6, 8\} = \{1, 2, 3, 4, 5, 6, 7, 8\} = N_8\)
     </p>
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt W: \quad\quad \textcolor{lightgrey}{V}\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad \textcolor{lightgrey}{F}}\)<br>\({\tt i: \quad\quad\textcolor{lightgrey}{0}\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad \textcolor{lightgrey}{9}}\)</p>
@@ -445,14 +446,1493 @@
         </table>
     </p>
     
-    <p>Now, recursively call the function on \(\tt N_2\).</p>
+    <p>Recursively call the function on \(\tt N_2\).</p>
 
-    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow N_2\)</b></p>
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2\)</b></p>
 
     <p>Now, we have \(\tt N_2 = \{4, 5\}\). \(\tt EO\_Table[2][1] == None\), so we continue.<br>
-    Set \(EO\_Table[2][1] = N_2\), and compute \(\tt V(N_2) = \{4, 5\} \cap \{1, 3, 4, 5, 7\} \cap \{\}\)
+    Set \(\tt EO\_Table[2][1] = N_2\), and compute \(\tt V(N_2) = \{4, 5\} \cap \{1, 3, 4, 5, 7\} \cap \{5, 6\} = \{5\} = N_1\)<br>
+    Set \(\tt EO\_Table[2][0] = 1\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
     </p>
 
+    <p>Recursively call the function on \(\tt N_1\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1\)</b></p>
+
+    <p>Now, we have \(\tt N_1 = \{5\}\). \(\tt EO\_Table[1][1] == None\), so we continue.<br>
+    Set \(\tt EO\_Table[1][1] = N_1\), and compute \(\tt V(N_1) = \{5\} \cap \{1, 3, 4, 5, 7\} \cap \{6\} = \{\} = N_0\)<br>
+    Set \(\tt EO\_Table[1][0] = 0\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_0\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow V(N_1) = N_0\)</b></p>
+
+    <p>Now, we have \(\tt N_0 = \{0\}\). \(\tt EO\_Table[1][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_1 = \{5\}\). We've already computed and recursed on \(V(N_1) = N_0\), so now we need to compute \(\tt F^{-1}(N_1)\) and recurse on the result.<br>
+        Using the formula \(\tt F^{-1}(N_k) = N_k \cup N_q \cup \{(i+1)\% len(W) : i \in N_k\}\), we get \(\tt F^{-1}(N_1) = \{5\} \cup \{1, 3, 4, 5, 7\} \cup \{6\} = \{1, 3, 4, 5, 6, 7\} = N_6\)<br>
+        Set \(\tt EO\_Table[1][2] = 6\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_6\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6\)</b></p>
+
+    <p>Now, we have \(\tt N_6 = \{1, 3, 4, 5, 6, 7\}\). \(\tt EO\_Table[6][1] == None\), so we continue.<br>
+    Set \(\tt EO\_Table[6][1] = N_6\), and compute \(\tt V(N_6) = \{1, 3, 4, 5, 6, 7\} \cap \{1, 3, 4, 5, 7\} \cap \{2, 4, 5, 6, 7, 8\} = \{4, 5, 7\} = N_3\)<br>
+    Set \(\tt EO\_Table[6][0] = 3\). The table now looks like:
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_1\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3\)</b></p>
+
+    <p>Now, we have \(\tt N_3 = \{4, 5, 7\}\). \(\tt EO\_Table[3][1] == None\), so we continue.<br>
+    Set \(\tt EO\_Table[3][1] = N_3\), and compute \(\tt V(N_3) = \{4, 5, 7\} \cap \{1, 3, 4, 5, 7\} \cap \{5, 6, 8\} = \{5\} = N_1\)<br>
+    Set \(\tt EO\_Table[3][0] = 1\). The table now looks like:
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_3\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow V(N_3) = N_1\)</b></p>
+
+    <p>Now, we have \(\tt N_0 = \{0\}\). \(\tt EO\_Table[1][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_3 = \{4, 5, 7\}\). We've already computed and recursed on \(V(N_3) = N_1\), so now we need to compute \(\tt F^{-1}(N_3)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_3) = \{4, 5, 7\} \cup \{1, 3, 4, 5, 7\} \cup \{5, 6, 8\} = \{1, 3, 4, 5, 6, 7, 8\} = N_7\)<br>
+        Set \(\tt EO\_Table[3][2] = 7\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_7\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7\)</b></p>
+
+    <p>Now, we have \(\tt N_7 = \{1, 3, 4, 5, 6, 7, 8\}\). \(\tt EO\_Table[7][1] == None\), so we continue.<br>
+    Set \(\tt EO\_Table[7][1] = N_7\), and compute \(\tt V(N_7) = \{1, 3, 4, 5, 6, 7, 8\} \cap \{1, 3, 4, 5, 7\} \cap \{2, 4, 5, 6, 7, 8, 9\} = \{4, 5, 7\} = N_3\)<br>
+    Set \(\tt EO\_Table[7][0] = 3\). The table now looks like:
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_3\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow V(N_7) = N_3\)</b></p>
+
+    <p>Now, we have \(\tt N_3 = \{4, 5, 7\}\). \(\tt EO\_Table[3][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_7 = \{1, 3, 4, 5, 6, 7, 8\}\). We've already computed and recursed on \(V(N_7) = N_3\), so now we need to compute \(\tt F^{-1}(N_7)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_7) = \{1, 3, 4, 5, 6, 7, 8\} \cup \{1, 3, 4, 5, 7\} \cup \{2, 4, 5, 6, 7, 8, 9\} = \{1, 2, 3, 4, 5, 6, 7, 8, 9\} = N_9\)<br>
+        Set \(\tt EO\_Table[3][2] = 9\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_9\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9\)</b></p>
+
+    <p>Now, we have \(\tt N_9 = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\). \(\tt EO\_Table[9][1] == None\), so we continue.<br>
+    Set \(\tt EO\_Table[9][1] = N_9\), and compute \(\tt V(N_7) = \{1, 2, 3, 4, 5, 6, 7, 8, 9\} \cap \{1, 3, 4, 5, 7\} \cap \{2, 3, 4, 5, 6, 7, 8, 9, 10\} = \{3, 4, 5, 7\} = N_4\)<br>
+    Set \(\tt EO\_Table[9][0] = 4\). The table now looks like:
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_4\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9 \rightarrow V(N_9) = N_4\)</b></p>
+
+    <p>Now, we have \(\tt N_4 = \{3, 4, 5, 7\}\). \(\tt EO\_Table[4][1] == None\), so we continue.<br>
+    Set \(\tt EO\_Table[4][1] = N_4\), and compute \(\tt V(N_4) = \{3, 4, 5, 7\} \cap \{1, 3, 4, 5, 7\} \cap \{4, 5, 6, 8\} = \{4, 5\} = N_2\)<br>
+    Set \(\tt EO\_Table[4][0] = 2\). The table now looks like:
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_2\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9 \rightarrow V(N_9) = N_4 \rightarrow V(N_4) = N_2\)</b></p>
+
+    <p>Now, we have \(\tt N_2 = \{4, 5\}\). \(\tt EO\_Table[2][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9 \rightarrow V(N_9) = N_4\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_4 = \{3, 4, 5, 7\}\). We've already computed and recursed on \(V(N_4) = N_2\), so now we need to compute \(\tt F^{-1}(N_4)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_4) = \{3, 4, 5, 7\} \cup \{1, 3, 4, 5, 7\} \cup \{4, 5, 6, 8\} = \{1, 3, 4, 5, 6, 7, 8\} = N_7\)<br>
+        Set \(\tt EO\_Table[4][2] = 7\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(N_7\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9 \rightarrow V(N_9) = N_4 \rightarrow F^{-1}(N_4) = N_7\)</b></p>
+
+    <p>Now, we have \(\tt N_7 = \{1, 3, 4, 5, 6, 7, 8\}\). \(\tt EO\_Table[7][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9 \rightarrow V(N_9) = N_4\)</b></p>
+
+    <p>We are back at \(\tt N_4 = \{3, 4, 5, 7\}\). Both \(\tt V(N_4)\) and \(\tt F^{-1}(N_4)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_9 = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\). We've already computed and recursed on \(V(N_9) = N_4\), so now we need to compute \(\tt F^{-1}(N_9)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_9) = \{1, 2, 3, 4, 5, 6, 7, 8, 9\} \cup \{1, 3, 4, 5, 7\} \cup \{0, 2, 3, 4, 5, 6, 7, 8, 9\} = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\} = N_{10}\)<br>
+        Set \(\tt EO\_Table[9][2] = 10\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(N_{10}\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9 \rightarrow F^{-1}(N_9) = N_{10}\)</b></p>
+
+    <p>Now, we have \(\tt N_{10} = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\). \(\tt EO\_Table[10][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7 \rightarrow F^{-1}(N_7) = N_9\)</b></p>
+
+    <p>We are back at \(\tt N_9 = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\). Both \(\tt V(N_9)\) and \(\tt F^{-1}(N_9)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7\)</b></p>
+
+    <p>We are back at \(\tt N_9 = \{1, 3, 4, 5, 6, 7, 8\}\). Both \(\tt V(N_7)\) and \(\tt F^{-1}(N_7)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3\)</b></p>
+
+    <p>We are back at \(\tt N_3 = \{4, 5, 7\}\). Both \(\tt V(N_3)\) and \(\tt F^{-1}(N_3)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_6 = \{1, 3, 4, 5, 6, 7\}\). We've already computed and recursed on \(V(N_6) = N_3\), so now we need to compute \(\tt F^{-1}(N_6)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_6) = \{1, 3, 4, 5, 6, 7\} \cup \{1, 3, 4, 5, 7\} \cup \{2, 4, 5, 6, 7, 8\} = \{1, 2, 3, 4, 5, 6, 7, 8\} = N_8\)<br>
+        Set \(\tt EO\_Table[6][2] = 8\). The table now looks like:
+
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(N_8\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow F^{-1}(N_6) = N_8\)</b></p>
+
+    <p>Now, we have \(\tt N_8 = \{1, 2, 3, 4, 5, 6, 7, 8\}\). \(\tt EO\_Table[8][1] == None\), so we continue.<br>
+    Set \(\tt EO\_Table[8][1] = N_8\), and compute \(\tt V(N_8) = \{1, 2, 3, 4, 5, 6, 7, 8\} \cap \{1, 3, 4, 5, 7\} \cap \{2, 3, 4, 5, 6, 7, 8, 9\} = \{3, 4, 5, 7\} = N_4\)<br>
+    Set \(\tt EO\_Table[8][0] = 4\). The table now looks like:
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(N_4\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow F^{-1}(N_6) = N_8 \rightarrow V(N_8) = N_4\)</b></p>
+
+    <p>Now, we have \(\tt N_{4} = \{3, 4, 5, 7\}\). \(\tt EO\_Table[4][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow F^{-1}(N_6) = N_8\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_8 = \{1, 2, 3, 4, 5, 6, 7, 8\}\). We've already computed and recursed on \(V(N_8) = N_4\), so now we need to compute \(\tt F^{-1}(N_8)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_8) = \{1, 2, 3, 4, 5, 6, 7, 8\} \cup \{1, 3, 4, 5, 7\} \cup \{2, 3, 4, 5, 6, 7, 8, 9\} = \{1, 2, 3, 4, 5, 6, 7, 8, 9\} = N_9\)<br>
+        Set \(\tt EO\_Table[8][2] = 9\). The table now looks like:
+
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(N_9\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow F^{-1}(N_6) = N_8 \rightarrow F^{-1}(N_8) = N_9\)</b></p>
+
+    <p>Now, we have \(\tt N_{9} = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\). \(\tt EO\_Table[9][0] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow F^{-1}(N_6) = N_8\)</b></p>
+
+    <p>We are back at \(\tt N_8 = \{1, 2, 3, 4, 5, 6, 7, 8\}\). Both \(\tt V(N_8)\) and \(\tt F^{-1}(N_8)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6\)</b></p>
+
+    <p>We are back at \(\tt N_6 = \{1, 3, 4, 5, 6, 7\}\). Both \(\tt V(N_6)\) and \(\tt F^{-1}(N_6)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1\)</b></p>
+
+    <p>We are back at \(\tt N_1 = \{5\}\). Both \(\tt V(N_1)\) and \(\tt F^{-1}(N_1)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_2 = \{4, 5\}\). We've already computed and recursed on \(V(N_2) = N_1\), so now we need to compute \(\tt F^{-1}(N_2)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_2) = \{4, 5\} \cup \{1, 3, 4, 5, 7\} \cup \{5, 6\} = \{1, 3, 4, 5, 6, 7\} = N_6\)<br>
+        Set \(\tt EO\_Table[2][2] = 6\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(N_6\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow F^{-1}(N_2) = N_6\)</b></p>
+
+    <p>Now, we have \(\tt N_{6} = \{1, 3, 4, 5, 6, 7\}\). \(\tt EO\_Table[6][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2\)</b></p>
+
+    <p>We are back at \(\tt N_2 = \{4, 5\}\). Both \(\tt V(N_2)\) and \(\tt F^{-1}(N_2)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_5 = \{1, 3, 4, 5, 7\}\). We've already computed and recursed on \(V(N_5) = N_2\), so now we need to compute \(\tt F^{-1}(N_5)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_5) = \{1, 3, 4, 5, 7\} \cup \{1, 3, 4, 5, 7\} \cup \{2, 4, 5, 6, 8\} = \{1, 2, 3, 4, 5, 6, 7, 8\} = N_8\)<br>
+        Set \(\tt EO\_Table[5][2] = 8\). The table now looks like:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+    
+    <p>Recursively call the function on \(N_8\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow F^{-1}(N_5) = N_8\)</b></p>
+
+    <p>Now, we have \(\tt N_{8} = \{1, 2, 3, 4, 5, 6, 7, 8\}\). \(\tt EO\_Table[8][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5\)</b></p>
+
+    <p>We are back at \(\tt N_5 = \{1, 3, 4, 5, 7\}\). Both \(\tt V(N_5)\) and \(\tt F^{-1}(N_5)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u></b></p>
+
+    <p>We have reached the end of our recursive function, and filled out the \(\tt EO\_Table\) as much as we possibly can. The final table is:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\({\tt \{5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5\}}\)</td>
+                    <td>\(6\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                    <td>\({\tt \{4, 5, 7\}}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{3, 4, 5, 7\}\)</td>
+                    <td>\(7\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
+                    <td>\(8\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8\}\)</td>
+                    <td>\(9\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                    <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #5: Fill in the Rest of Column 0 of \(\tt EO\_Table\), if Applicable</b></p>
+
+    <p>If we have reached the end of the recursive function and there are still some rows in \{\tt EO\_Table\} that have not been visited, used the symmtry properties to fill in the rest of Column 0 using the rules:
+       <ul style="padding-left: 20px;">
+            <li>\(|N_{k+1}| - |N_{k}| \in \{0, 1\} \forall k \in \mathbb{Z}, 0 \leq k < 2q\)</li>
+            <li>\(|N_{k+1}| - |N_k| = 1 - |N_{2q - k+1}| - |N_{2q-k}|\) <b>NOTE: CHECK THIS</b></li>
+        </ul> 
+    </p>
+
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #6: Extract the EO Type</b></p>
+
+    <p>To extract the EO Type from \(\tt EO\_Table\), we take the first column:
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>and remove the first row:
+<table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                </tr>
+                <tr>
+                    <td>\(1\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                </tr>
+                <tr>
+                    <td>\(3\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                </tr>
+                <tr>
+                    <td>\(4\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>The numbers in this column make up the EO Type, also known as the Elementary Sequence:</p>
+
+        <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt EO\_Type:\quad [0, 1, 1, 2, 2, 3, 3, 4, 4, 5] \)</p>
 
     <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #2: A Stratum With Two Words</u></h2>
 
