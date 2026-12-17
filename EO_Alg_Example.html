@@ -220,13 +220,239 @@
                 <li>If this row has not been visited, continue.</li>
             </ol>
             <li>Set \(\tt EO\_Table[k][1] = N_k\)</li>
-            <li>Compute \(V(N_k) = N_k \cap N_q \cap \{(i-1)\%\ell(W)\}\). <b>Note:</b> We will come back to this later.</li>
+            <li>Compute \(V(N_k) = N_k \cap N_q \cap \{(i-1)\%\text{len}(W) : i \in N_k\} \). <b>Note:</b> We will come back to this later.</li>
             <ol type="a" style="padding-left: 40px;">
                 <li>Set \(\tt EO\_Table[k][0] = |V(N_k)|\)</li>
                 <li>Recursively call this algorithm on \(\tt V(N_k)\)</li>
             </ol>
+            <li>Compute \(F^{-1}(N_k)  = N_k \cup N_q \cup \{(i + 1)\%\text{len}(W) : i \in N_k\}\)</li>
+            <ol type="a" style="padding-left: 40px;">
+                <li>Set \(\tt EO\_Table[k][2] = |F^{-1}(N_k)|\)</li>
+                <li>Recursively call this algorithm on \(\tt F^{-1}(N_k)\)</li>
+            </ol>
+            <li>One the recursion is finished, use the following rules to fill in any blank spots in the first column of the table:</li>
+            <ul style="padding-left: 40px;">
+                <li>\(|N_{k+1}| - |N_{k}| \in \{0, 1\} \forall k \in \mathbb{Z}, 0 \leq k < 2q\)</li>
+                <li>\(|N_{k+1}| - |N_k| = 1 - |N_{2q - k+1}| - |N_{2q-k}|\) <b>NOTE: CHECK THIS</b></li>
+            </ul>
         </ol>
     </p>
+
+    <p style="font-size: 1.15rem;"><b>The Application of \(V\) to \(N_{k}\)</b></p>
+
+    <p>The following graph represents \(N_{2q}\):</p>
+
+    <div id="Applying_V" style="width: 600px;"></div>
+
+    <p>We say applying \(V\) to \(N_{2q}\) results in the set of all nodes that are at the tail end of a \(V\) (purple) edge.<br>
+    We can represent this by the graph:</p>
+
+    <div id="Applying_V2" style="width: 600px;"></div>
+
+    <p>Or, using code, the indices: </p>
+
+    <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt W: \quad\quad \textcolor{lightgrey}{V}\quad F\quad \textcolor{lightgrey}{V}\quad V\quad V\quad F\quad \textcolor{lightgrey}{V}\quad F\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}}\)<br>\({\tt i: \quad\quad\textcolor{lightgrey}{0}\quad 1\quad \textcolor{lightgrey}{2}\quad 3\quad 4\quad 5\quad \textcolor{lightgrey}{6}\quad 7\quad \textcolor{lightgrey}{8}\quad \textcolor{lightgrey}{9}}\)</p>
+
+    <p>A.k.a., all indices \(\tt i\) such that \(\tt W[i-1] = "V"\). <b>Note: Assume \(\tt i-1\) accounts for wrap-around, meaning \(\tt i-1 = (i-1 + \text{len}(W)) \% \text{len}(W)\).</b></p>
+    
+    <p>If we were to repeat the process of apply \(V\) to \(N_5\), the process is similar. The nodes in \(V(N_5)\) are all nodes \(\tt i\) such that:
+        <ul style="padding-left: 20px;">
+            <li>\(\tt i\) is in the current set of nodes, \(N_k\) (Currently, \(k = 5\))</li>
+            <li>\(\tt i\) is at the tail end of a \(\tt V\) edge, so \(i \in N_q\) (in this case, \(q = 5\))</li>
+            <li>The node \(\tt i - 1\) must also be in the current set, \(N_k\), otherwise the \(\tt i\) would be be at the tail end of a \(\tt V\) edge. <br>
+                Taking the intersection of \(\{(i - 1): i \in N_k\}\) and \(N_k\) will give us these nodes.</li>
+        </ul>
+    </p>
+    
+    <p>This is how we get the equation \(V(N_k) = N_k \cap N_q \cap \{i-1 : i \in N_k\}\).<br>
+    Applying this equation to \(N_5 = \{1, 3, 4, 5, 7\}\), we get \(V(N_5) = N_2 = \{4, 5\}\).</p>
+
+    <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt W: \quad\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{V}\quad V\quad F\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}}\)<br>\({\tt i: \quad\quad\textcolor{lightgrey}{0}\quad \textcolor{lightgrey}{1}\quad \textcolor{lightgrey}{2}\quad \textcolor{lightgrey}{3}\quad 4\quad 5\quad \textcolor{lightgrey}{6}\quad \textcolor{lightgrey}{7}\quad \textcolor{lightgrey}{8}\quad \textcolor{lightgrey}{9}}\)</p>
+
+    <p>Which corresponds to the graph:</p>
+
+    <div id="Applying_V3" style="width: 600px;"></div>
+
+    <p>Similarly, applying \(V\) to \(N_2\) will get us \(V(N_2) = N_1 = \{5\}\)</p>
+
+    <p style="font-size: 1.15rem;"><b>The Application of \(F^{-1}\) to \(N_{k}\)</b></p>
+
+    <p>Applying \(F^{-1}\) to \(N_{2q}\) just results in \(N_{2q}\), so we will start with the application of \(F^{-1}\) to \(N_{q}\).</p>
+
+    <div id="Applying_Finv" style="width: 600px;"></div>
+
+    <p>To apply \(F^{-1}\) to \(N_k\), we get all indices \(i\) such that:
+        <ul style="padding-left: 20px;">
+            <li>\(\tt i\) is in the current set of nodes, \(N_k\) (Currently, \(k = 5\))</li>
+            <li><b>OR</b> \(\tt i\) is at the tail end of a \(\tt V\) edge, so \(i \in N_q\) (in this case, \(q = 5\))</li>
+            <li><b>OR</b> The node \(\tt i - 1\) is in the current set, \(N_k\), meaning \(\tt i - 1\) would be be at the tail end of an \(\tt F\) edge.</li>
+        </ul>
+    </p>
+
+    <p>Essentially, we want to keep all of our current nodes, get back all of our \(\tt V\) nodes, and add all nodes \(\tt i+1\) that connect to a node in \(N_k\) via an \(\tt F\) edge.<br>
+    So, in the case of \(N_5\), we get \(F^{-1}(N_5) = N_5 \cup N_5 \cup \{i+1 \% \text{len}(W) : i \in N_5\} = \{1, 3, 4, 5, 7\} \cup \{2, 4, 5, 6, 8\} = \{1, 2, 3, 4, 5, 6, 7, 8\} = N_8\)
+    </p>
+
+    <p style="padding-left: 25px; font-size: 1.25rem;">\({\tt W: \quad\quad \textcolor{lightgrey}{V}\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad \textcolor{lightgrey}{F}}\)<br>\({\tt i: \quad\quad\textcolor{lightgrey}{0}\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad \textcolor{lightgrey}{9}}\)</p>
+
+    <p>Visually, this corresponds to the graph:</p>
+
+    <div id="Applying_Finv2" style="width: 600px;"></div>
+
+    <p>Similarly, applying \(F^{-1}\) to \(N_8\) will get us \(F^{-1}(N_8) = N_9 = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</p>
+
+    <div id="Applying_Finv3" style="width: 600px;"></div>
+
+    <p style="font-size: 1.15rem;"><b>Back to the Recursive Algorithm</b></p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5\)</b></p>
+
+    <p>Currently, we have the \(\tt EO\_Table\):
+
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>and we have \(N_5 = \{1, 3, 4, 5, 7\}\). Since \(\tt EO\_Table[5][1] == None\), I know this row has not yet been filled. So, I set \(\tt EO\_Table[5][1] = N_5\).</p>
+
+    <p>Next, I compute \(\tt V(N_5) = \{4, 5\} = N_2\). Set \(\tt EO\_Table[5][0] = |V(N_5)| = |N_2| = 2\). The table now looks like:</p>
+    
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(|V(N_k)|\)</th>
+                <th>\(N_k\)</th>
+                <th>\(|F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(0\)</td>
+                    <td>\(\tt \{\}\)</td>
+                    <td>\(5\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(2\)</td>
+                    <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(-1\)</td>
+                    <td>\({\tt None}\)</td>
+                    <td>\(0\)</td>
+                </tr>
+                <tr>
+                    <td>\(5\)</td>
+                    <td>\(\tt \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
+                    <td>\(10\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+    
+    <p>Now, recursively call the function on \(\tt N_2\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow N_2\)</b></p>
+
+    <p>Now, we have \(\tt N_2 = \{4, 5\}\). \(\tt EO\_Table[2][1] == None\), so we continue.<br>
+    Set \(EO\_Table[2][1] = N_2\), and compute \(\tt V(N_2) = \{4, 5\} \cap \{1, 3, 4, 5, 7\} \cap \{\}\)
+    </p>
+
 
     <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #2: A Stratum With Two Words</u></h2>
 
@@ -275,7 +501,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`Kraft Diagram - Signature (4, 1), Stratum Index: 3`);
+                .text(`Kraft Diagram - Signature (4, 1), Gamma Index: 3`);
 
 
             for (var i = 1; i <= 5; i++) {
@@ -341,7 +567,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`Reorganized Diagram - Signature (4, 1), Stratum Index: 3`);
+                .text(`Reorganized Diagram - Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg2.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
@@ -424,7 +650,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`Relabelled Diagram - Signature (4, 1), Stratum Index: 3`);
+                .text(`Relabelled Diagram - Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg3.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
@@ -467,6 +693,498 @@
             svg3.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`);
 
             svg3.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+
+            let ex1_4 = d3.select(`#Applying_V`);
+            let svg4 = ex1_4.append("svg")
+                .attr("width", 550)
+                .attr("height", 550);
+
+            svg4.append("defs")
+                .append("marker")
+                .attr("id", "arrowV")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "purple");
+
+            svg4.append("defs")
+                .append("marker")
+                .attr("id", "arrowF")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "orange");
+
+            svg4.append("text")
+                .attr("x", 250)
+                .attr("y", 35)
+                .attr("text-anchor", "middle")
+                .attr("font-size", "20px")
+                .style("dominant-baseline", "middle")
+                .style("fill", "black")
+                .text(`k = 10 : Signature (4, 1), Gamma Index: 3`);
+
+            // Put 10 nodes uniformly in a circle
+            svg4.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`0`);
+            
+            svg4.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg4.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`1`);
+            
+            svg4.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg4.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`2`);
+        
+            svg4.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg4.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`3`);
+        
+            svg4.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg4.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`4`);
+        
+            svg4.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg4.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`5`);
+        
+            svg4.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg4.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`6`);
+
+            svg4.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg4.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`7`);
+
+            svg4.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg4.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`8`);
+
+            svg4.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg4.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg4.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`);
+
+            svg4.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+
+            let ex1_5 = d3.select(`#Applying_V2`);
+            let svg5 = ex1_5.append("svg")
+                .attr("width", 550)
+                .attr("height", 550);
+
+            svg5.append("defs")
+                .append("marker")
+                .attr("id", "arrowV")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "purple");
+
+            svg5.append("defs")
+                .append("marker")
+                .attr("id", "arrowF")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "orange");
+
+            svg5.append("text")
+                .attr("x", 250)
+                .attr("y", 35)
+                .attr("text-anchor", "middle")
+                .attr("font-size", "20px")
+                .style("dominant-baseline", "middle")
+                .style("fill", "black")
+                .text(`k = 5 : Signature (4, 1), Gamma Index: 3`);
+
+            // Put 10 nodes uniformly in a circle
+            svg5.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg5.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`0`).attr("opacity", 0.1);
+            
+            svg5.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg5.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg5.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`1`);
+            
+            svg5.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg5.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg5.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`2`).attr("opacity", 0.1);
+        
+            svg5.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg5.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg5.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`3`);
+        
+            svg5.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg5.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg5.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`4`);
+        
+            svg5.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg5.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg5.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`5`);
+        
+            svg5.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg5.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg5.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`6`).attr("opacity", 0.1);
+
+            svg5.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg5.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg5.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`7`);
+
+            svg5.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg5.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg5.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`8`).attr("opacity", 0.1);
+
+            svg5.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg5.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg5.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`).attr("opacity", 0.1);
+
+            svg5.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+
+            let ex1_6 = d3.select(`#Applying_V3`);
+            let svg6 = ex1_6.append("svg")
+                .attr("width", 550)
+                .attr("height", 550);
+
+            svg6.append("defs")
+                .append("marker")
+                .attr("id", "arrowV")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "purple");
+
+            svg6.append("defs")
+                .append("marker")
+                .attr("id", "arrowF")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "orange");
+
+            svg6.append("text")
+                .attr("x", 250)
+                .attr("y", 35)
+                .attr("text-anchor", "middle")
+                .attr("font-size", "20px")
+                .style("dominant-baseline", "middle")
+                .style("fill", "black")
+                .text(`k = 2 : Signature (4, 1), Gamma Index: 3`);
+
+            // Put 10 nodes uniformly in a circle
+            svg6.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`0`).attr("opacity", 0.1);
+            
+            svg6.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`1`).attr("opacity", 0.1);
+            
+            svg6.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`2`).attr("opacity", 0.1);
+        
+            svg6.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`3`).attr("opacity", 0.1);
+        
+            svg6.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg6.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`4`);
+        
+            svg6.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg6.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg6.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`5`);
+        
+            svg6.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`6`).attr("opacity", 0.1);
+
+            svg6.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`7`).attr("opacity", 0.1);
+
+            svg6.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`8`).attr("opacity", 0.1);
+
+            svg6.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg6.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg6.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`).attr("opacity", 0.1);
+
+            svg6.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+
+            let ex1_7 = d3.select(`#Applying_Finv`);
+            let svg7 = ex1_7.append("svg")
+                .attr("width", 550)
+                .attr("height", 550);
+
+            svg7.append("defs")
+                .append("marker")
+                .attr("id", "arrowV")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "purple");
+
+            svg7.append("defs")
+                .append("marker")
+                .attr("id", "arrowF")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "orange");
+
+            svg7.append("text")
+                .attr("x", 250)
+                .attr("y", 35)
+                .attr("text-anchor", "middle")
+                .attr("font-size", "20px")
+                .style("dominant-baseline", "middle")
+                .style("fill", "black")
+                .text(`k = 5 : Signature (4, 1), Gamma Index: 3`);
+
+            // Put 10 nodes uniformly in a circle
+            svg7.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg7.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`0`).attr("opacity", 0.1);
+            
+            svg7.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg7.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg7.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`1`);
+            
+            svg7.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg7.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg7.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`2`).attr("opacity", 0.1);
+        
+            svg7.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg7.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg7.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`3`);
+        
+            svg7.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg7.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg7.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`4`);
+        
+            svg7.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg7.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg7.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`5`);
+        
+            svg7.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg7.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg7.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`6`).attr("opacity", 0.1);
+
+            svg7.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg7.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg7.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`7`);
+
+            svg7.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg7.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg7.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`8`).attr("opacity", 0.1);
+
+            svg7.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg7.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg7.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`).attr("opacity", 0.1);
+
+            svg7.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+
+            let ex1_8 = d3.select(`#Applying_Finv2`);
+            let svg8 = ex1_8.append("svg")
+                .attr("width", 550)
+                .attr("height", 550);
+
+            svg8.append("defs")
+                .append("marker")
+                .attr("id", "arrowV")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "purple");
+
+            svg8.append("defs")
+                .append("marker")
+                .attr("id", "arrowF")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "orange");
+
+            svg8.append("text")
+                .attr("x", 250)
+                .attr("y", 35)
+                .attr("text-anchor", "middle")
+                .attr("font-size", "20px")
+                .style("dominant-baseline", "middle")
+                .style("fill", "black")
+                .text(`k = 8 : Signature (4, 1), Gamma Index: 3`);
+
+            // Put 10 nodes uniformly in a circle
+            svg8.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg8.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`0`).attr("opacity", 0.1);
+            
+            svg8.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg8.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`1`);
+            
+            svg8.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg8.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`2`);
+        
+            svg8.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg8.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`3`);
+        
+            svg8.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg8.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`4`);
+        
+            svg8.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg8.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`5`);
+        
+            svg8.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg8.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`6`);
+
+            svg8.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg8.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`7`);
+
+            svg8.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg8.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg8.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`8`);
+
+            svg8.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+            svg8.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg8.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`).attr("opacity", 0.1);
+
+            svg8.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+
+            let ex1_9 = d3.select(`#Applying_Finv3`);
+            let svg9 = ex1_9.append("svg")
+                .attr("width", 550)
+                .attr("height", 550);
+
+            svg9.append("defs")
+                .append("marker")
+                .attr("id", "arrowV")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "purple");
+
+            svg9.append("defs")
+                .append("marker")
+                .attr("id", "arrowF")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "orange");
+
+            svg9.append("text")
+                .attr("x", 250)
+                .attr("y", 35)
+                .attr("text-anchor", "middle")
+                .attr("font-size", "20px")
+                .style("dominant-baseline", "middle")
+                .style("fill", "black")
+                .text(`k = 8 : Signature (4, 1), Gamma Index: 3`);
+
+            // Put 10 nodes uniformly in a circle
+            svg9.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
+            svg9.append("text").attr("x", 250).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`0`).attr("opacity", 0.1);
+            
+            svg9.append("line").attr("x1", 218).attr("x2", 165).attr("y1", 102).attr("y2", 120).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)").attr("opacity", 0.1);
+            svg9.append("circle").attr("cx", 132).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 132).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`1`);
+            
+            svg9.append("line").attr("x1", 70).attr("x2", 100).attr("y1", 207).attr("y2", 160).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg9.append("circle").attr("cx", 60).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 60).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`2`);
+        
+            svg9.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 270).attr("y2", 323).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg9.append("circle").attr("cx", 60).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 60).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`3`);
+        
+            svg9.append("line").attr("x1", 75).attr("x2", 107).attr("y1", 390).attr("y2", 432).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg9.append("circle").attr("cx", 132).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 132).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`4`);
+        
+            svg9.append("line").attr("x1", 158).attr("x2", 210).attr("y1", 480).attr("y2", 500).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg9.append("circle").attr("cx", 250).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 250).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`5`);
+        
+            svg9.append("line").attr("x1", 344).attr("x2", 290).attr("y1", 480).attr("y2", 500).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg9.append("circle").attr("cx", 368).attr("cy", 461).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 368).attr("y", 461).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`6`);
+
+            svg9.append("line").attr("x1", 393).attr("x2", 425).attr("y1", 443).attr("y2", 398).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svg9.append("circle").attr("cx", 440).attr("cy", 362).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 440).attr("y", 362).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`7`);
+
+            svg9.append("line").attr("x1", 440).attr("x2", 440).attr("y1", 270).attr("y2", 323).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg9.append("circle").attr("cx", 440).attr("cy", 238).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 440).attr("y", 238).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`8`);
+
+            svg9.append("line").attr("x1", 388).attr("x2", 430).attr("y1", 150).attr("y2", 200).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svg9.append("circle").attr("cx", 368).attr("cy", 138).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svg9.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`);
+
+            svg9.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
         } // End Example #1
     </script>
 </body>
