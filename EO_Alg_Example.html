@@ -1358,7 +1358,7 @@
 
     <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3 \rightarrow F^{-1}(N_3) = N_7\)</b></p>
 
-    <p>We are back at \(\tt N_9 = \{1, 3, 4, 5, 6, 7, 8\}\). Both \(\tt V(N_7)\) and \(\tt F^{-1}(N_7)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
+    <p>We are back at \(\tt N_7 = \{1, 3, 4, 5, 6, 7, 8\}\). Both \(\tt V(N_7)\) and \(\tt F^{-1}(N_7)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we step recursing and go back to the previous recursive call.</p>
 
     <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1 \rightarrow F^{-1}(N_1) = N_6 \rightarrow V(N_6) = N_3\)</b></p>
 
@@ -1932,7 +1932,14 @@
 
     <p>The numbers in this column make up the EO Type, also known as the Elementary Sequence:</p>
 
-        <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt EO\_Type:\quad [0, 1, 1, 2, 2, 3, 3, 4, 4, 5] \)</p>
+    <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt EO\_Type:\quad [0, 1, 1, 2, 2, 3, 3, 4, 4, 5] \)</p>
+
+    <p>We can visualize the visitation order of the values of \(k\) using a <b>recursion tree</b>.</p>
+
+    <div id="One_Word_RT" style="width: 600px;"></div>
+
+    <p>The recursion tree shows the ordering in which we visit different nodes, or in this case, values of \(k\). To navigate this tree, we perform a <a href="https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/">depth-first search (DFS)</a> of the tree<br>
+    starting from the root node, \(k=5\), and prioritizing the left-side edge, which in this case would be the application of \(V\).</p>
 
     <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #2: A Stratum With Two Words</u></h2>
 
@@ -2665,6 +2672,134 @@
             svg9.append("text").attr("x", 368).attr("y", 138).attr("text-anchor", "middle").attr("font-size", "18px").style("dominant-baseline", "middle").style("fill", "black").text(`9`);
 
             svg9.append("line").attr("x1", 282).attr("x2", 333).attr("y1", 100).attr("y2", 120).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)").attr("opacity", 0.1);
+
+
+            // Recursion Tree
+            var width = 750;
+            var height = 950;
+            let ex1_RT = d3.select(`#One_Word_RT`);
+            let svgRT = ex1_RT.append("svg")
+                .attr("width", width)
+                .attr("height", height);
+
+            svgRT.append("defs")
+                .append("marker")
+                .attr("id", "arrowV")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "purple");
+
+            svgRT.append("defs")
+                .append("marker")
+                .attr("id", "arrowF")
+                .attr("viewBox", "0 0 10 10")
+                .attr("refX", 5)
+                .attr("refY", 5)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto-start-reverse")
+                .append("path")
+                .attr("d", "M0,0L10,5L0,10")
+                .attr("fill", "orange");
+
+            svgRT.append("text")
+                .attr("x", width/2)
+                .attr("y", 35)
+                .attr("text-anchor", "middle")
+                .attr("font-size", "20px")
+                .style("dominant-baseline", "middle")
+                .style("fill", "black")
+                .text(`Recursion Tree for Signature (4, 1), Gamma Index: 3`);
+
+            svgRT.append("line").attr("x1", width/2).attr("x2", width/2-50).attr("y1", 100).attr("y2", 170).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2).attr("x2", width/2+50).attr("y1", 100).attr("y2", 170).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 5`);
+
+            svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-125).attr("y1", 200).attr("y2", 270).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-25).attr("y1", 200).attr("y2", 270).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2-75).attr("cy", 200).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-75).attr("y", 200).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 2`);
+
+            svgRT.append("circle").attr("cx", width/2+75).attr("cy", 200).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2+75).attr("y", 200).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 8`);
+
+            svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-200).attr("y1", 300).attr("y2", 370).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-100).attr("y1", 300).attr("y2", 370).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2-150).attr("cy", 300).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-150).attr("y", 300).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 1`);
+
+            svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-125).attr("y1", 400).attr("y2", 470).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-25).attr("y1", 400).attr("y2", 470).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2).attr("cy", 300).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2).attr("y", 300).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 6`);
+
+            svgRT.append("circle").attr("cx", width/2-225).attr("cy", 400).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-225).attr("y", 400).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 0`);
+            
+            svgRT.append("circle").attr("cx", width/2-75).attr("cy", 400).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-75).attr("y", 400).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 6`);
+
+            svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-250).attr("y1", 500).attr("y2", 570).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-130).attr("y1", 500).attr("y2", 560).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2-150).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-150).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 3`);
+
+            svgRT.append("line").attr("x1", width/2).attr("x2", width/2-25).attr("y1", 500).attr("y2", 560).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2).attr("x2", width/2+100).attr("y1", 500).attr("y2", 570).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 8`);
+
+            svgRT.append("circle").attr("cx", width/2-275).attr("cy", 600).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-275).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 1`);
+
+            svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-175).attr("y1", 600).attr("y2", 670).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-75).attr("y1", 600).attr("y2", 670).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2-125).attr("cy", 600).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-125).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 7`);
+
+            svgRT.append("circle").attr("cx", width/2-25).attr("cy", 600).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-25).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 4`);
+
+            svgRT.append("circle").attr("cx", width/2+125).attr("cy", 600).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2+125).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 9`);
+
+            svgRT.append("circle").attr("cx", width/2-200).attr("cy", 700).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-200).attr("y", 700).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 3`);
+            
+            svgRT.append("line").attr("x1", width/2-50).attr("x2", width/2-100).attr("y1", 700).attr("y2", 770).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2-50).attr("x2", width/2).attr("y1", 700).attr("y2", 770).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2-50).attr("cy", 700).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-50).attr("y", 700).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 9`);
+
+            svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-175).attr("y1", 800).attr("y2", 870).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-75).attr("y1", 800).attr("y2", 870).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("circle").attr("cx", width/2-125).attr("cy", 800).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-125).attr("y", 800).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 4`);
+
+            svgRT.append("circle").attr("cx", width/2+25).attr("cy", 800).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2+25).attr("y", 800).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 10`);
+
+            svgRT.append("circle").attr("cx", width/2-200).attr("cy", 900).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-200).attr("y", 900).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 2`);
+
+            svgRT.append("circle").attr("cx", width/2-50).attr("cy", 900).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2-50).attr("y", 900).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 7`);
+
+            svgRT.append("text").attr("x", width/2 + 100).attr("y", 300).attr("text-anchor", "left").attr("font-size", "24px").style("dominant-baseline", "left").style("fill", "black").text(`Legend`);
+            svgRT.append("circle").attr("cx", width/2 + 120).attr("cy", 350).attr("r", 20).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
+            svgRT.append("text").attr("x", width/2 + 150).attr("y", 350).attr("text-anchor", "left").attr("font-size", "20px").style("dominant-baseline", "left").style("fill", "black").text(`Already Visited/Base  Node`);
+
+            svgRT.append("line").attr("x1", width/2 + 100).attr("x2", width/2+135).attr("y1", 400).attr("y2", 400).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
+            svgRT.append("text").attr("x", width/2 + 150).attr("y", 400).attr("text-anchor", "left").attr("font-size", "20px").style("dominant-baseline", "left").style("fill", "black").text(`Application of V`);
+            svgRT.append("line").attr("x1", width/2 + 100).attr("x2", width/2+135).attr("y1", 450).attr("y2", 450).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
+            svgRT.append("text").attr("x", width/2 + 150).attr("y", 450).attr("text-anchor", "left").attr("font-size", "20px").style("dominant-baseline", "left").style("fill", "black").text(`Application of F Inverse`);
         } // End Example #1
     </script>
 </body>
