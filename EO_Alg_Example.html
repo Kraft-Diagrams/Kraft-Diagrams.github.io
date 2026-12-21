@@ -16,7 +16,7 @@
     <div class="database-nav">
         <a href="index.html"><b>Unitary Database</b></a>
         <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
-        <a href="EO_Strata_Database.html"><b>Ekedahl-Oort Strata Database</b></a>
+        <a href="EO_Strata_Database.html"><b>Siegel Modular Variety Database</b></a>
         <a class="active" href="EO_Alg_Example.html"><b>Final Sequence Algorithm Example</b></a>
     </div>
 
@@ -1996,6 +1996,97 @@
     <p>One more note: To compute \(\tt k\), we sum the cardinalities of each set in \(\tt N_k\). I.e., </p>
 
     <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt k = \sum_{i=0}^{len(W)-1}|N_{k, i}|\)</p>
+
+    <p>Now, let's go back to the recursive algorithm.</p>
+
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #1: Create the Memoization Table, \(\tt EO\_Table\)</b></p>
+
+    <p>We create a table with \(\tt 2q+1\) rows and 3 columns. In this case, \(\tt q = 6\), so we need 13 rows. Each row will contain the values \(\tt [-1, None, 0]\) by default.</p>
+
+    <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(\tt |V(N_k)|\)</th>
+                <th>\(\tt N_k\)</th>
+                <th>\(\tt |F^{-1}(N_k)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt-1\)</td>
+                    <td>\(\tt{\tt None}\)</td>
+                    <td>\(\tt0\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+    <p>As before, each row in the table corresponds to a different \(\tt N_k\).</p>
+
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #2: Fill in the Boundary Conditions</b></p>
+
+    <p>We know that \(\tt N_0\) must have 0 nodes elements in it. Since there are two sets in \(\tt N_0\), each corresponding to a different word, but sets should be the empty set. I.e., \(\tt N_0 = [\{\}, \{\}]\)<br>
+    Similarly, \(\tt N_{12}\) must all all of the node elements, so we know \(N_{12} = [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\).<br>
+    Note that \(\tt V(N_0) = N_0\) and \(\tt F^{-1}(N_0) = N_q\) in all cases. Similarly, \(\tt V(N_{2q}) = N_q)\) and \(\tt F^{-1}(N_{2q} = N_{2q})\) for all values of \(\tt q\).
+    </p>
+
 
 
 
