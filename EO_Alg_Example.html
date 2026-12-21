@@ -47,7 +47,7 @@
     <p>Assign the purple edges the label \(\tt V\) and the orange edges the label \(\tt F\).<br>
        We can traverse the graph starting with a node in the right column - in this case, \(\tt(2, 1)\) -  by the \(\tt V^{-1}\) and \(\tt F\) edges. 
        Doing this will generate the word \(\tt VFVVVFVFFF\). We also assign each letter in the word an index value betwen 0 and \(\tt 2q-1\).</p>
-    <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt{\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)\(\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9\)</p>
+    <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt{\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\(\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9\)</p>
     <p>If we reorganized the nodes into a cycle graph to match the word, it would look like:</p>
     <div id="One_Word2" style="width: 600px;"></div>
     <p>Note that to find the EO Type, we do not need to preserve the unitary structure of the graph.<br><br>
@@ -1983,13 +1983,13 @@
     </p>
     <p>Using shorthand, we'll still use the notation \(\tt V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\), but please know that the actual formula looks more like:</p>
     
-    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt V(N_k) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad V_(N_{k, i}) = N_{k, i} \cap N_{q, i} \cap \{(e+1) \% {\tt len}(w_i): e \in N_{k, i}\}\)<br>\(\tt \quad V(N_k).{\tt append}(V(N_{k, i}))\)</p>
+    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt V(N_k) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad V(N_{k, i}) = N_{k, i} \cap N_{q, i} \cap \{(e+1) \% {\tt len}(w_i): e \in N_{k, i}\}\)<br>\(\tt \quad V(N_k).{\tt append}(V(N_{k, i}))\)</p>
 
     <p style="font-size: 1.15rem;"><b>The Application of \(\tt F^{-1}\) to \(\tt N_k\)</b></p>
 
     <p>Similarly with \(\tt F^{-1}\), we will be using the notation \(\tt F^{-1}(N_k) = N_k \cup N_q \cup \{i+1 : i \in N_k\}\), but the actual formula is as follows:</p>
 
-    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt F^{-1}(N_k) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad F^{-1}_(N_{k, i}) = N_{k, i} \cup N_{q, i} \cup \{(e+1) \% {\tt len}(w_i): e \in N_{k, i}\}\)<br>\(\tt \quad F^{-1}(N_k).{\tt append}(F^{-1}(N_{k, i}))\)</p>
+    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt F^{-1}(N_k) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad F^{-1}(N_{k, i}) = N_{k, i} \cup N_{q, i} \cup \{(e+1) \% {\tt len}(w_i): e \in N_{k, i}\}\)<br>\(\tt \quad F^{-1}(N_k).{\tt append}(F^{-1}(N_{k, i}))\)</p>
 
     <p>In essence, what we are doing is applying \(\tt V\) and \(\tt F^{-1}\) individually to each disconnected diagram all at the same time.</p>
 
