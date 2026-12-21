@@ -101,7 +101,7 @@ async function filter_data() {
                 <th>\(\gamma\) Indices <i class="fa fa-question-circle" id="indices-info"></i></th>
                 <th>Stratum Dimension <i class="fa fa-question-circle" id="stratumdim-info"></i></th>
                 <th>Word(s) <i class="fa fa-question-circle" id="words-info"></i></th>
-                <th>Elementary Sequence <i class="fa fa-question-circle" id="EOType-info"></i></th>
+                <th>Final Sequence <i class="fa fa-question-circle" id="EOType-info"></i></th>
                 <th>Harashita Slope <i class="fa fa-question-circle" id="HS-info"></i></th>
                 <th>TL Slope <i class="fa fa-question-circle" id="TL-info"></i></th>
                 <th>Indecomposable <i class="fa fa-question-circle" id="indecomposable-info"></i></th>

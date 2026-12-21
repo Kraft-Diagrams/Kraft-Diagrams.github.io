@@ -17,12 +17,12 @@
         <a href="index.html"><b>Unitary Database</b></a>
         <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
         <a href="EO_Strata_Database.html"><b>Ekedahl-Oort Strata Database</b></a>
-        <a class="active" href="EO_Alg_Example.html"><b>EO Type Algorithm Example</b></a>
+        <a class="active" href="EO_Alg_Example.html"><b>Final Sequence Algorithm Example</b></a>
     </div>
 
-    <h1>EO Type Algorithm Example</h1>
+    <h1>Final Sequence Algorithm Example</h1>
 
-    <p>The EO Type Algorithm used to generate the EO Types found in the <a href="index.html">Unitary Database</a> was
+    <p>The Final Sequence Algorithm used to generate the EO Types found in the <a href="index.html">Unitary Database</a> was
         implemented using
         <a href="https://www.geeksforgeeks.org/dsa/what-is-memoization-a-complete-tutorial/">Dynamic Programming</a> via
         Python3 code.
@@ -50,7 +50,7 @@
     <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt{\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\(\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9\)</p>
     <p>If we reorganized the nodes into a cycle graph to match the word, it would look like:</p>
     <div id="One_Word2" style="width: 600px;"></div>
-    <p>Note that to find the EO Type, we do not need to preserve the unitary structure of the graph.<br><br>
+    <p>Note that to find the Final Sequence, we do not need to preserve the unitary structure of the graph.<br><br>
         Finally, if we relabel to nodes into a programming-friendly format, we get:</p>
     <div id="One_Word3" style="width: 600px;"></div>
 
@@ -1845,9 +1845,9 @@
         </ul> 
     </p>
 
-    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #6: Extract the EO Type</b></p>
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #6: Extract the Final Sequence</b></p>
 
-    <p>To extract the EO Type from \(\tt EO\_Table\), we take the first column:
+    <p>To extract the Final Sequence from \(\tt EO\_Table\), we take the first column:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
                 <th>\(\tt |V(N_k)|\)</th>
@@ -1930,7 +1930,7 @@
         </table>
     </p>
 
-    <p>The numbers in this column make up the EO Type, also known as the Elementary Sequence:</p>
+    <p>The numbers in this column make up the Final Sequence, also known as the Elementary Sequence:</p>
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt EO\_Type:\quad [0, 1, 1, 2, 2, 3, 3, 4, 4, 5] \)</p>
 
