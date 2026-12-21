@@ -45,9 +45,9 @@
     <div id="One_Word" style="width: 600px;"></div>
 
     <p>Assign the purple edges the label \(\tt V\) and the orange edges the label \(\tt F\).<br>
-       We can traverse the graph starting with a node in the right column - in this case, \(\tt(2, 1)\) -  by the \(\tt V^{-1}\) and \(\tt F\) edges. <br>
+       We can traverse the graph starting with a node in the right column - in this case, \(\tt(2, 1)\) -  by the \(\tt V^{-1}\) and \(\tt F\) edges. 
        Doing this will generate the word \(\tt VFVVVFVFFF\). We also assign each letter in the word an index value betwen 0 and \(\tt 2q-1\).</p>
-    <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt{\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)<br>\(\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9\)</p>
+    <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt{\tt V\quad F\quad V\quad V\quad V\quad F\quad V\quad F\quad F\quad F}\)\(\tt 0\quad 1\quad 2\quad 3\quad 4\quad 5\quad 6\quad 7\quad 8\quad 9\)</p>
     <p>If we reorganized the nodes into a cycle graph to match the word, it would look like:</p>
     <div id="One_Word2" style="width: 600px;"></div>
     <p>Note that to find the EO Type, we do not need to preserve the unitary structure of the graph.<br><br>
@@ -134,7 +134,7 @@
 
     <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #2: Fill in the Boundary Conditions</b></p>
 
-    <p>We know that \(\tt N_0\) must be the empty set, as for all \(\tt N_k\), \(\tt k\) refers to the cardinality of that set. \(\tt V(N_0) = N_0\), and \(\tt F^{-1}(N_0) = N_q\).<br>
+    <p>We know that \(\tt N_0\) must be the empty set, as for all \(\tt N_k\), \(\tt k\) refers to the cardinality of that set. \(\tt V(N_0) = N_0\), and \(\tt F^{-1}(N_0) = N_q\).
     Similarly, we know that \(\tt N_{2q}\) must contain all nodes in the diagram. We also know that \(\tt F^{-1}(N_{2q}) = N_{2q}\) and \(\tt V(N_{2q}) = N_q\).<br>
     Therefore, we update the table accordingly.
         <table style="align-items: left; display: block; padding: 10px; border: none;">
@@ -260,12 +260,12 @@
         <ul style="padding-left: 20px;">
             <li>\(\tt i\) is in the current set of nodes, \(\tt N_k\) (Currently, \(\tt k = 5\))</li>
             <li>\(\tt i\) is at the tail end of a \(\tt V\) edge, so \(\tt i \in N_q\) (in this case, \(\tt q = 5\))</li>
-            <li>The node \(\tt i - 1\) must also be in the current set, \(\tt N_k\), otherwise the \(\tt i\) couldn't be at the tail end of a \(\tt V\) edge. <br>
+            <li>The node \(\tt i - 1\) must also be in the current set, \(\tt N_k\), otherwise the \(\tt i\) couldn't be at the tail end of a \(\tt V\) edge. 
                 Taking the intersection of \(\tt\{(i + 1): i \in N_k\}\) and \(\tt N_q\) will give us these nodes.</li>
         </ul>
     </p>
     
-    <p>This is how we get the equation \(\tt V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\).<br>
+    <p>This is how we get the equation \(\tt V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\).
     Applying this equation to \(\tt N_5 = \{1, 3, 4, 5, 7\}\), we get \(\tt V(N_5) = \{1, 3, 4, 5, 7\} \cap \{1, 3, 4, 5, 7\} \cap \{2, 4, 5, 6, 8\} = \{4, 5\} = N_2\).</p>
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt{\tt W: \quad\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{V}\quad V\quad F\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}}\)<br>\(\tt{\tt i: \quad\quad\textcolor{lightgrey}{0}\quad \textcolor{lightgrey}{1}\quad \textcolor{lightgrey}{2}\quad \textcolor{lightgrey}{3}\quad 4\quad 5\quad \textcolor{lightgrey}{6}\quad \textcolor{lightgrey}{7}\quad \textcolor{lightgrey}{8}\quad \textcolor{lightgrey}{9}}\)</p>
@@ -1938,7 +1938,7 @@
 
     <div id="One_Word_RT" style="width: 600px;"></div>
 
-    <p>The recursion tree shows the ordering in which we visit different nodes, or in this case, values of \(\tt k\). To navigate this tree, we perform a <a href="https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/">depth-first search (DFS)</a> of the tree<br>
+    <p>The recursion tree shows the ordering in which we visit different nodes, or in this case, values of \(\tt k\). To navigate this tree, we perform a <a href="https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/">depth-first search (DFS)</a> of the tree
     starting from the root node, \(\tt k=5\), and prioritizing the left-side edge, which in this case would be the application of \(\tt V\).</p>
 
     <h2 id="Ex2_Heading"><u>Example #2: A Stratum With Two Words</u></h2>
@@ -1953,7 +1953,7 @@
 
     <div id="Two_Words_Circle", style="width: 600px;"></div>
 
-    <p>Similarly to the one-word example, we are going to relabel the nodes. HOWEVER, we are going to treat each disconnected diagram as independent graphs - meaning we will be reusing the labels<br>
+    <p>Similarly to the one-word example, we are going to relabel the nodes. HOWEVER, we are going to treat each disconnected diagram as independent graphs - meaning we will be reusing the labels
     In practice, you don't have to, but reusing labels is easier for the implementation of this algorithm.</p>
 
     <div id="Two_Words_Circle2", style="width: 600px;"></div>
@@ -1961,8 +1961,8 @@
     <p style="font-size: 1.15rem;"><b>The Representation of \(\tt N_k\)</b></p>
 
     <p>How we are going to represent \(\tt N_k\) is relatively straightforward: we are going to use a list of sets, where each set corresponds to a different word/disconnected component associated with the stratum.
-        <br> So in this case, where \(\tt W = [w_0, w_1] = ["FFVFFV", "FVVFVV"]\), all \(\tt N_k\) are going to be lists, each of which contain two sets. The first set will correspond to \(\tt w_0\)<br>
-        and the second set will correspond to \(\tt w_1\). Formally, the notation for this is \(\tt N_k = [N_{k, 0}, N_{k, 1}, \ldots, N_{k, {\tt len}(W)-1}]\), where each \(\tt N_{k, i}\) refers to the set <br>
+         So in this case, where \(\tt W = [w_0, w_1] = ["FFVFFV", "FVVFVV"]\), all \(\tt N_k\) are going to be lists, each of which contain two sets. The first set will correspond to \(\tt w_0\)
+        and the second set will correspond to \(\tt w_1\). Formally, the notation for this is \(\tt N_k = [N_{k, 0}, N_{k, 1}, \ldots, N_{k, {\tt len}(W)-1}]\), where each \(\tt N_{k, i}\) refers to the set 
         of nodes corresponding to the \(\tt i\)th word.
     </p>
 
@@ -1980,8 +1980,8 @@
             <li><b>AND</b> \(\tt e\) is at the tail end of a \(\tt V\) edge, so \(\tt e \in N_{q, i}\)</li>
             <li><b>AND</b> The node \(\tt (e - 1) \in N_{k, i}\), otherwise \(\tt e\) would not be at the tail end of an \(\tt V\) edge.</li>
         </ul>
-        Using shorthand, we'll still use the notation \(\tt V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\), but please know that the actual formula looks more like:
     </p>
+    <p>Using shorthand, we'll still use the notation \(\tt V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\), but please know that the actual formula looks more like:</p>
     
     <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt V(N_k) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad V_(N_{k, i}) = N_{k, i} \cap N_{q, i} \cap \{(e+1) \% {\tt len}(w_i): e \in N_{k, i}\}\)<br>\(\tt \quad V(N_k).{\tt append}(V(N_{k, i}))\)</p>
 
