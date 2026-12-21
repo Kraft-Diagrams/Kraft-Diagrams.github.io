@@ -28,18 +28,18 @@
         Python3 code.
         We will be walking through three examples:
     </p>
-    <ul>
-        <li>- A stratum corresponding to only one word</li>
-        <li>- A stratum corresponding to two words (In Progress)</li>
-        <li>- A stratum corresponding to three words (Not Done)</li>
+    <ul style="list-style-type: disc;">
+        <li><a href="#Ex1_Heading">A stratum corresponding to only one word</a></li>
+        <li><a href="#Ex2_Heading">A stratum corresponding to two words (In Progress)</a></li>
+        <li><a href="#Ex3_Heading">A stratum corresponding to three words (Not Done)</a></li>
     </ul>
     <p>
         From these examples, a pattern will start to emerge which will generalize over any number of words.
     </p>
 
-    <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #1: A Stratum With One Word</u></h2>
+    <h2 id="Ex1_Heading"><u>Example #1: A Stratum With One Word</u></h2>
     <p>
-        Assume we are looking at the stratum \(\tt\lambda_3, q = 5\).
+        Assume we are looking at the stratum \(\tt\gamma_3, q = 5\).
         The Kraft Diagram associated with this stratum is:
     </p>
     <div id="One_Word" style="width: 600px;"></div>
@@ -376,9 +376,9 @@
         </table>
     </p>
 
-    <p>and we have \(\tt N_5 = \{1, 3, 4, 5, 7\}\). Since \(\tt EO\_Table[5][1] == None\), I know this row has not yet been filled. So, I set \(\tt EO\_Table[5][1] = N_5\).</p>
+    <p>and we have \(\tt N_5 = \{1, 3, 4, 5, 7\}\). Since \(\tt EO\_Table[5][1] == None\), we know this row has not yet been filled. So, we set \(\tt EO\_Table[5][1] = N_5\).</p>
 
-    <p>Next, I compute \(\tt V(N_5) = \{4, 5\} = N_2\). Set \(\tt EO\_Table[5][0] = |V(N_5)| = |N_2| = 2\). The table now looks like:</p>
+    <p>Next, we compute \(\tt V(N_5) = \{4, 5\} = N_2\). Set \(\tt EO\_Table[5][0] = |V(N_5)| = |N_2| = 2\). The table now looks like:</p>
     
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
@@ -1941,7 +1941,7 @@
     <p>The recursion tree shows the ordering in which we visit different nodes, or in this case, values of \(\tt k\). To navigate this tree, we perform a <a href="https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/">depth-first search (DFS)</a> of the tree<br>
     starting from the root node, \(\tt k=5\), and prioritizing the left-side edge, which in this case would be the application of \(\tt V\).</p>
 
-    <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #2: A Stratum With Two Words</u></h2>
+    <h2 id="Ex2_Heading"><u>Example #2: A Stratum With Two Words</u></h2>
 
     <p>We now move on to our next example, which is a stratum with two words. If a stratum has two associated words, then there must be two disconnected components in its Kraft Diagram.
         <br> For example, let's look at signature \(\tt(3, 3)\), \(\tt\gamma_{1, 3, 5}\). This stratum has two words, \(\tt FFVFFV\) and \(\tt FVVFVV\). Its Kraft Diagram is as follows:
@@ -2005,7 +2005,7 @@
 
 
 
-    <h2 style="align-items: left; display: block; padding-left: 5px; height: 1vw;"><u>Example #3: A Stratum With Three Words</u></h2>
+    <h2 id="Ex3_Heading"><u>Example #3: A Stratum With Three Words</u></h2>
 
     <script>
         draw_example1();
