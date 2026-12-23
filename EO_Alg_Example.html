@@ -59,140 +59,140 @@
     <p>Now, we create a table containing \(\tt2q+1\) rows, and \(\tt3\) columns. Since \(\tt q=5\) in this example, our table will have 11 rows. Each row will contain the values \(\tt[-1, {\tt None}, 0]\) by default.
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
             </tbody>
         </table>
     </p>
 
-    <p>Each row in the above table, which we will refer to as \(\tt EO\_Table\) corresponds to a different \(\tt N_k\), or set of \(\tt k\) nodes. Note that \(\tt |N_k| = k\).<br>
+    <p>Each row in the above table, which we will refer to as \(\tt EO\_Table\) corresponds to a different \(\tt N_t\), or set of \(\tt t\) nodes. Note that \(\tt |N_t| = t\).<br>
     The columns are as follows:
     <ul style="padding-left: 20px;">
-        <li>The first column, labelled \(\tt |V(N_k)|\), will contain the number of nodes in \(\tt N_k\) after \(\tt V\) is applied to it. By default, this is set to \(\tt-1\) to indicate this spot in the table has not yet been visited.</li>
-        <li>The second column, labelled \(\tt N_k\), will contain the labels of the nodes in \(\tt N_k\). By default, this is set to \(\tt None\) to indicate this spot in the table has not yet been visited.</li>
-        <li>The third column, labelled \(\tt |F^{-1}(N_k)|\), will contain the number of nodes in \(\tt N_k\) after \(\tt F^{-1}\) is applied to it. By default, this is set to 0 to indicate this spot in the table has not yet been visited.</li>
+        <li>The first column, labelled \(\tt |V(N_t)|\), will contain the number of nodes in \(\tt N_t\) after \(\tt V\) is applied to it. By default, this is set to \(\tt -1\) to indicate this spot in the table has not yet been visited.</li>
+        <li>The second column, labelled \(\tt N_t\), will contain the labels of the nodes in \(\tt N_t\). By default, this is set to \(\tt None\) to indicate this spot in the table has not yet been visited.</li>
+        <li>The third column, labelled \(\tt |F^{-1}(N_t)|\), will contain the number of nodes in \(\tt N_t\) after \(\tt F^{-1}\) is applied to it. By default, this is set to 0 to indicate this spot in the table has not yet been visited.</li>
     </ul>
     </p>
 
     <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #2: Fill in the Boundary Conditions</b></p>
 
-    <p>We know that \(\tt N_0\) must be the empty set, as for all \(\tt N_k\), \(\tt k\) refers to the cardinality of that set. \(\tt V(N_0) = N_0\), and \(\tt F^{-1}(N_0) = N_q\).
+    <p>We tnow that \(\tt N_0\) must be the empty set, as for all \(\tt N_t\), \(\tt t\) refers to the cardinality of that set. \(\tt V(N_0) = N_0\), and \(\tt F^{-1}(N_0) = N_q\).
     Similarly, we know that \(\tt N_{2q}\) must contain all nodes in the diagram. We also know that \(\tt F^{-1}(N_{2q}) = N_{2q}\) and \(\tt V(N_{2q}) = N_q\).<br>
     Therefore, we update the table accordingly.
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -213,33 +213,33 @@
 
     <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #4: Begin recursing with \(\tt N_q\)</b></p>
 
-    <p> We now being the recursive process, starting with \(\tt N_q\). How this process works is, for any \(\tt N_k\), we:
+    <p> We now being the recursive process, starting with \(\tt N_q\). How this process works is, for any \(\tt N_t\), we:
         <ol type="1" style="padding-left: 20px;">
-            <li>Check to see if row \(\tt k\) in the \(\tt EO\_Table\) has been visiting by checking if \(\tt EO\_Table[k][1] == None\)</li>
+            <li>Check to see if row \(\tt t\) in the \(\tt EO\_Table\) has been visiting by checking if \(\tt EO\_Table[t][1] == None\)</li>
             <ol type="a" style="padding-left: 40px;">
                 <li>If this row has been visited, \(\tt return\)/stop recursing.</li>
                 <li>If this row has not been visited, continue.</li>
             </ol>
-            <li>Set \(\tt EO\_Table[k][1] = N_k\)</li>
-            <li>Compute \(\tt V(N_k) = N_k \cap N_q \cap \{(i+1)\%\text{len}(W) : i \in N_k\} \). <b>Note:</b> We will come back to this later.</li>
+            <li>Set \(\tt EO\_Table[t][1] = N_t\)</li>
+            <li>Compute \(\tt V(N_t) = N_t \cap N_q \cap \{(i+1)\%\text{len}(W) : i \in N_t\} \). <b>Note:</b> We will come back to this later.</li>
             <ol type="a" style="padding-left: 40px;">
-                <li>Set \(\tt EO\_Table[k][0] = |V(N_k)|\)</li>
-                <li>Recursively call this algorithm on \(\tt V(N_k)\)</li>
+                <li>Set \(\tt EO\_Table[t][0] = |V(N_t)|\)</li>
+                <li>Recursively call this algorithm on \(\tt V(N_t)\)</li>
             </ol>
-            <li>Compute \(\tt F^{-1}(N_k)  = N_k \cup N_q \cup \{(i + 1)\%\text{len}(W) : i \in N_k\}\)</li>
+            <li>Compute \(\tt F^{-1}(N_t)  = N_t \cup N_q \cup \{(i + 1)\%\text{len}(W) : i \in N_t\}\)</li>
             <ol type="a" style="padding-left: 40px;">
-                <li>Set \(\tt EO\_Table[k][2] = |F^{-1}(N_k)|\)</li>
-                <li>Recursively call this algorithm on \(\tt F^{-1}(N_k)\)</li>
+                <li>Set \(\tt EO\_Table[t][2] = |F^{-1}(N_t)|\)</li>
+                <li>Recursively call this algorithm on \(\tt F^{-1}(N_t)\)</li>
             </ol>
             <li>One the recursion is finished, use the following rules to fill in any blank spots in the first column of the table:</li>
             <ul style="padding-left: 40px;">
-                <li>\(\tt |V(N_{k+1})| - |V(N_{k})| \in \{0, 1\} \forall k \in \mathbb{Z}, 0 \leq k < 2q\)</li>
-                <li>\(\tt 1 - (|V(N_{k+1})| - |V(N_k)|) = |V(N_{2q - k})| - |V(N_{2q-(k+1)}|\)</li>
+                <li>\(\tt |V(N_{t+1})| - |V(N_{t})| \in \{0, 1\} \forall t \in \mathbb{Z}, 0 \leq t < 2q\)</li>
+                <li>\(\tt 1 - (|V(N_{t+1})| - |V(N_t)|) = |V(N_{2q - t})| - |V(N_{2q-(t+1)}|\)</li>
             </ul>
         </ol>
     </p>
 
-    <p style="font-size: 1.15rem;"><b>The Application of \(\tt V\) to \(\tt N_{k}\)</b></p>
+    <p style="font-size: 1.15rem;"><b>The Application of \(\tt V\) to \(\tt N_{t}\)</b></p>
 
     <p>The following graph represents \(\tt N_{2q}\):</p>
 
@@ -258,14 +258,14 @@
     
     <p>If we were to repeat the process of apply \(\tt V\) to \(\tt N_5\), the process is similar. The nodes in \(\tt V(N_5)\) are all nodes \(\tt i\) such that:
         <ul style="padding-left: 20px;">
-            <li>\(\tt i\) is in the current set of nodes, \(\tt N_k\) (Currently, \(\tt k = 5\))</li>
+            <li>\(\tt i\) is in the current set of nodes, \(\tt N_t\) (Currently, \(\tt t = 5\))</li>
             <li>\(\tt i\) is at the tail end of a \(\tt V\) edge, so \(\tt i \in N_q\) (in this case, \(\tt q = 5\))</li>
-            <li>The node \(\tt i - 1\) must also be in the current set, \(\tt N_k\), otherwise the \(\tt i\) couldn't be at the tail end of a \(\tt V\) edge. 
-                Taking the intersection of \(\tt\{(i + 1): i \in N_k\}\) and \(\tt N_q\) will give us these nodes.</li>
+            <li>The node \(\tt i - 1\) must also be in the current set, \(\tt N_t\), otherwise the \(\tt i\) couldn't be at the tail end of a \(\tt V\) edge. 
+                Taking the intersection of \(\tt\{(i + 1): i \in N_t\}\) and \(\tt N_q\) will give us these nodes.</li>
         </ul>
     </p>
     
-    <p>This is how we get the equation \(\tt V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\).
+    <p>This is how we get the equation \(\tt V(N_t) = N_t \cap N_q \cap \{i+1 : i \in N_t\}\).
     Applying this equation to \(\tt N_5 = \{1, 3, 4, 5, 7\}\), we get \(\tt V(N_5) = \{1, 3, 4, 5, 7\} \cap \{1, 3, 4, 5, 7\} \cap \{2, 4, 5, 6, 8\} = \{4, 5\} = N_2\).</p>
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt{\tt W: \quad\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{V}\quad V\quad F\quad \textcolor{lightgrey}{V}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{F}}\)<br>\(\tt{\tt i: \quad\quad\textcolor{lightgrey}{0}\quad \textcolor{lightgrey}{1}\quad \textcolor{lightgrey}{2}\quad \textcolor{lightgrey}{3}\quad 4\quad 5\quad \textcolor{lightgrey}{6}\quad \textcolor{lightgrey}{7}\quad \textcolor{lightgrey}{8}\quad \textcolor{lightgrey}{9}}\)</p>
@@ -276,21 +276,21 @@
 
     <p>Similarly, applying \(\tt V\) to \(\tt N_2\) will get us \(\tt V(N_2) = N_1 = \{5\}\)</p>
 
-    <p style="font-size: 1.15rem;"><b>The Application of \(\tt F^{-1}\) to \(\tt N_{k}\)</b></p>
+    <p style="font-size: 1.15rem;"><b>The Application of \(\tt F^{-1}\) to \(\tt N_{t}\)</b></p>
 
     <p>Applying \(\tt F^{-1}\) to \(\tt N_{2q}\) just results in \(\tt N_{2q}\), so we will start with the application of \(\tt F^{-1}\) to \(\tt N_{q}\).</p>
 
     <div id="Applying_Finv" style="width: 600px;"></div>
 
-    <p>To apply \(\tt F^{-1}\) to \(\tt N_k\), we get all indices \(\tt i\) such that:
+    <p>To apply \(\tt F^{-1}\) to \(\tt N_t\), we get all indices \(\tt i\) such that:
         <ul style="padding-left: 20px;">
-            <li>\(\tt i\) is in the current set of nodes, \(\tt N_k\) (Currently, \(\tt k = 5\))</li>
+            <li>\(\tt i\) is in the current set of nodes, \(\tt N_t\) (Currently, \(\tt t = 5\))</li>
             <li><b>OR</b> \(\tt i\) is at the tail end of a \(\tt V\) edge, so \(\tt i \in N_q\) (in this case, \(\tt q = 5\))</li>
-            <li><b>OR</b> The node \(\tt i - 1\) is in the current set, \(\tt N_k\), meaning \(\tt i - 1\) would be at the tail end of an \(\tt F\) edge.</li>
+            <li><b>OR</b> The node \(\tt i - 1\) is in the current set, \(\tt N_t\), meaning \(\tt i - 1\) would be at the tail end of an \(\tt F\) edge.</li>
         </ul>
     </p>
 
-    <p>Essentially, we want to keep all of our current nodes, get back all of our \(\tt V\) nodes, and add all nodes \(\tt i+1\) that connect to a node in \(\tt N_k\) via an \(\tt F\) edge.<br>
+    <p>Essentially, we want to keep all of our current nodes, get back all of our \(\tt V\) nodes, and add all nodes \(\tt i+1\) that connect to a node in \(\tt N_t\) via an \(\tt F\) edge.<br>
     So, in the case of \(\tt N_5\), we get \(\tt F^{-1}(N_5) = N_5 \cup N_5 \cup \{(i+1) \% \text{len}(W) : i \in N_5\} = \{1, 3, 4, 5, 7\} \cup \{2, 4, 5, 6, 8\} = \{1, 2, 3, 4, 5, 6, 7, 8\} = N_8\)
     </p>
 
@@ -312,60 +312,60 @@
 
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -382,60 +382,60 @@
     
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -455,60 +455,60 @@
     Set \(\tt EO\_Table[2][0] = 1\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -528,60 +528,60 @@
     Set \(\tt EO\_Table[1][0] = 0\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -601,64 +601,64 @@
     <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_5 \rightarrow V(N_5) = N_2 \rightarrow V(N_2) = N_1\)</b></p>
 
     <p>We are back at the recursive call for \(\tt N_1 = \{5\}\). We've already computed and recursed on \(\tt V(N_1) = N_0\), so now we need to compute \(\tt F^{-1}(N_1)\) and recurse on the result.<br>
-        Using the formula \(\tt F^{-1}(N_k) = N_k \cup N_q \cup \{(i+1)\% len(W) : i \in N_k\}\), we get \(\tt F^{-1}(N_1) = \{5\} \cup \{1, 3, 4, 5, 7\} \cup \{6\} = \{1, 3, 4, 5, 6, 7\} = N_6\)<br>
+        Using the formula \(\tt F^{-1}(N_t) = N_t \cup N_q \cup \{(i+1)\% len(W) : i \in N_t\}\), we get \(\tt F^{-1}(N_1) = \{5\} \cup \{1, 3, 4, 5, 7\} \cup \{6\} = \{1, 3, 4, 5, 6, 7\} = N_6\)<br>
         Set \(\tt EO\_Table[1][2] = 6\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -678,60 +678,60 @@
     Set \(\tt EO\_Table[6][0] = 3\). The table now looks like:
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -751,60 +751,60 @@
     Set \(\tt EO\_Table[3][0] = 1\). The table now looks like:
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5, 7\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -828,25 +828,25 @@
         Set \(\tt EO\_Table[3][2] = 7\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -854,34 +854,34 @@
                     <td>\(\tt7\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -901,25 +901,25 @@
     Set \(\tt EO\_Table[7][0] = 3\). The table now looks like:
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -927,34 +927,34 @@
                     <td>\(\tt7\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 6, 7, 8\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -978,25 +978,25 @@
         Set \(\tt EO\_Table[3][2] = 9\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1004,19 +1004,19 @@
                     <td>\(\tt7\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1024,14 +1024,14 @@
                     <td>\(\tt9\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -1051,25 +1051,25 @@
     Set \(\tt EO\_Table[9][0] = 4\). The table now looks like:
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1077,19 +1077,19 @@
                     <td>\(\tt7\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1097,14 +1097,14 @@
                     <td>\(\tt9\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt4\)</td>
                     <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -1124,25 +1124,25 @@
     Set \(\tt EO\_Table[4][0] = 2\). The table now looks like:
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1152,17 +1152,17 @@
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1170,14 +1170,14 @@
                     <td>\(\tt9\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt4\)</td>
                     <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -1201,25 +1201,25 @@
         Set \(\tt EO\_Table[4][2] = 7\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1234,12 +1234,12 @@
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1247,14 +1247,14 @@
                     <td>\(\tt9\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt4\)</td>
                     <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8, 9\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt5\)</td>
@@ -1282,25 +1282,25 @@
         Set \(\tt EO\_Table[9][2] = 10\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1315,12 +1315,12 @@
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
                     <td>\(\tt\{1, 3, 4, 5, 6, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1328,9 +1328,9 @@
                     <td>\(\tt9\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt4\)</td>
@@ -1372,25 +1372,25 @@
 
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1405,7 +1405,7 @@
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1418,9 +1418,9 @@
                     <td>\(\tt9\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt4\)</td>
@@ -1445,25 +1445,25 @@
     Set \(\tt EO\_Table[8][0] = 4\). The table now looks like:
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1478,7 +1478,7 @@
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1493,7 +1493,7 @@
                 <tr>
                     <td>\(\tt4\)</td>
                     <td>\(\tt \{1, 2, 3, 4, 5, 6, 7, 8\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt4\)</td>
@@ -1523,25 +1523,25 @@
 
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
                     <td>\(\tt{\tt \{4, 5\}}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1556,7 +1556,7 @@
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1612,18 +1612,18 @@
         Set \(\tt EO\_Table[2][2] = 6\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
@@ -1645,7 +1645,7 @@
                 <tr>
                     <td>\(\tt2\)</td>
                     <td>\(\tt \{1, 3, 4, 5, 7\}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt3\)</td>
@@ -1693,18 +1693,18 @@
         Set \(\tt EO\_Table[5][2] = 8\). The table now looks like:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
@@ -1772,18 +1772,18 @@
     <p>We have reached the end of our recursive function, and filled out the \(\tt EO\_Table\) as much as we possibly can. The final table is:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt \{\}\)</td>
                     <td>\(\tt5\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                     <td>\(\tt{\tt \{5\}}\)</td>
                     <td>\(\tt6\)</td>
                 </tr>
@@ -1840,8 +1840,8 @@
 
     <p>If we have reached the end of the recursive function and there are still some rows in \{\tt EO\_Table\} that have not been visited, used the symmtry properties to fill in the rest of Column 0 using the rules:
        <ul style="padding-left: 20px;">
-            <li>\(\tt |N_{k+1}| - |N_{k}| \in \{0, 1\} \forall k \in \mathbb{Z}, 0 \leq k < 2q\)</li>
-            <li>\(\tt |N_{k+1}| - |N_k| = 1 - |N_{2q - k+1}| - |N_{2q-k}|\) <b>NOTE: CHECK THIS</b></li>
+            <li>\(\tt |N_{t+1}| - |N_{t}| \in \{0, 1\} \forall t \in \mathbb{Z}, 0 \leq t < 2q\)</li>
+            <li>\(\tt |N_{t+1}| - |N_t| = 1 - |N_{2q - t+1}| - |N_{2q-t}|\)</li>
         </ul> 
     </p>
 
@@ -1850,14 +1850,14 @@
     <p>To extract the Final Sequence from \(\tt EO\_Table\), we take the first column:
         <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1893,11 +1893,11 @@
     <p>and remove the first row:
 <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
                     <td>\(\tt1\)</td>
@@ -1934,11 +1934,11 @@
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt EO\_Type:\quad [0, 1, 1, 2, 2, 3, 3, 4, 4, 5] \)</p>
 
-    <p>We can visualize the visitation order of the values of \(\tt k\) using a <b>recursion tree</b>.</p>
+    <p>We can visualize the visitation order of the values of \(\tt t\) using a <b>recursion tree</b>.</p>
 
     <div id="One_Word_RT" style="width: 600px;"></div>
 
-    <p>The recursion tree shows the ordering in which we visit different nodes, or in this case, values of \(\tt k\). To navigate this tree, we perform a <a href="https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/">depth-first search (DFS)</a> of the tree
+    <p>The recursion tree shows the ordering in which we visit different nodes, or in this case, values of \(\tt t\). To navigate this tree, we perform a <a href="https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/">depth-first search (DFS)</a> of the tree
     starting from the root node, \(\tt k=5\), and prioritizing the left-side edge, which in this case would be the application of \(\tt V\).</p>
 
     <h2 id="Ex2_Heading"><u>Example #2: A Stratum With Two Words</u></h2>
@@ -1958,11 +1958,11 @@
 
     <div id="Two_Words_Circle2", style="width: 600px;"></div>
 
-    <p style="font-size: 1.15rem;"><b>The Representation of \(\tt N_k\)</b></p>
+    <p style="font-size: 1.15rem;"><b>The Representation of \(\tt N_t\)</b></p>
 
-    <p>How we are going to represent \(\tt N_k\) is relatively straightforward: we are going to use a list of sets, where each set corresponds to a different word/disconnected component associated with the stratum.
-         So in this case, where \(\tt W = [w_0, w_1] = ["FFVFFV", "FVVFVV"]\), all \(\tt N_k\) are going to be lists, each of which contain two sets. The first set will correspond to \(\tt w_0\)
-        and the second set will correspond to \(\tt w_1\). Formally, the notation for this is \(\tt N_k = [N_{k, 0}, N_{k, 1}, \ldots, N_{k, {\tt len}(W)-1}]\), where each \(\tt N_{k, i}\) refers to the set 
+    <p>How we are going to represent \(\tt N_t\) is relatively straightforward: we are going to use a list of sets, where each set corresponds to a different word/disconnected component associated with the stratum.
+         So in this case, where \(\tt W = [w_0, w_1] = ["FFVFFV", "FVVFVV"]\), all \(\tt N_t\) are going to be lists, each of which contain two sets. The first set will correspond to \(\tt w_0\)
+        and the second set will correspond to \(\tt w_1\). Formally, the notation for this is \(\tt N_t =[N_{t, 0}, N_{t, 1}, \ldots, N_{t, {\tt len}(W)-1}]\), where each \(\tt N_{t, i}\) refers to the set 
         of nodes corresponding to the \(\tt i\)th word.
     </p>
 
@@ -1972,30 +1972,30 @@
 
     <p style="padding-left: 25px; font-size: 1.25rem;">\(\tt N_{2q} = N_{12}: [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\)</p>
 
-    <p style="font-size: 1.15rem;"><b>The Application of \(\tt V\) to \(\tt N_k\)</b></p>
+    <p style="font-size: 1.15rem;"><b>The Application of \(\tt V\) to \(\tt N_t\)</b></p>
 
-    <p>All of the same rules of applying \(\tt V\) are the same as in the previous example. All nodes \(\tt e \in V(N_{k, i})\) must fulfill the following criteria:
+    <p>All of the same rules of applying \(\tt V\) are the same as in the previous example. All nodes \(\tt e \in V(N_{t, i})\) must fulfill the following criteria:
         <ul style="padding-left: 20px;">
-            <li>\(\tt e \in N_{k, i}\)</li>
+            <li>\(\tt e \in N_{t, i}\)</li>
             <li><b>AND</b> \(\tt e\) is at the tail end of a \(\tt V\) edge, so \(\tt e \in N_{q, i}\)</li>
-            <li><b>AND</b> The node \(\tt (e - 1) \in N_{k, i}\), otherwise \(\tt e\) would not be at the tail end of an \(\tt V\) edge.</li>
+            <li><b>AND</b> The node \(\tt (e - 1) \in N_{t, i}\), otherwise \(\tt e\) would not be at the tail end of an \(\tt V\) edge.</li>
         </ul>
     </p>
-    <p>Using shorthand, we'll still use the notation \(\tt V(N_k) = N_k \cap N_q \cap \{i+1 : i \in N_k\}\), but please know that the actual formula looks more like:</p>
+    <p>Using shorthand, we'll still use the notation \(\tt V(N_t) = N_t \cap N_q \cap \{i+1 : i \in N_t\}\), but please know that the actual formula looks more like:</p>
     
-    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt V(N_k) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad V(N_{k, i}) = N_{k, i} \cap N_{q, i} \cap \{(e+1) \% {\tt len}(w_i): e \in N_{k, i}\}\)<br>\(\tt \quad V(N_k).{\tt append}(V(N_{k, i}))\)</p>
+    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt V(N_t) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad V(N_{t, i}) = N_{t, i} \cap N_{q, i} \cap \{(e+1) \% {\tt len}(w_i): e \in N_{t, i}\}\)<br>\(\tt \quad V(N_t).{\tt append}(V(N_{t, i}))\)</p>
 
-    <p style="font-size: 1.15rem;"><b>The Application of \(\tt F^{-1}\) to \(\tt N_k\)</b></p>
+    <p style="font-size: 1.15rem;"><b>The Application of \(\tt F^{-1}\) to \(\tt N_t\)</b></p>
 
-    <p>Similarly with \(\tt F^{-1}\), we will be using the notation \(\tt F^{-1}(N_k) = N_k \cup N_q \cup \{i+1 : i \in N_k\}\), but the actual formula is as follows:</p>
+    <p>Similarly with \(\tt F^{-1}\), we will be using the notation \(\tt F^{-1}(N_t) = N_t \cup N_q \cup \{i+1 : i \in N_t\}\), but the actual formula is as follows:</p>
 
-    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt F^{-1}(N_k) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad F^{-1}(N_{k, i}) = N_{k, i} \cup N_{q, i} \cup \{(e+1) \% {\tt len}(w_i): e \in N_{k, i}\}\)<br>\(\tt \quad F^{-1}(N_k).{\tt append}(F^{-1}(N_{k, i}))\)</p>
+    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt F^{-1}(N_t) = []\)<br>\(\tt\text{\tt for i in range(len(W)):}\)<br>\(\tt \quad F^{-1}(N_{t, i}) = N_{t, i} \cup N_{q, i} \cup \{(e+1) \% {\tt len}(w_i): e \in N_{t, i}\}\)<br>\(\tt \quad F^{-1}(N_t).{\tt append}(F^{-1}(N_{t, i}))\)</p>
 
     <p>In essence, what we are doing is applying \(\tt V\) and \(\tt F^{-1}\) individually to each disconnected diagram all at the same time.</p>
 
-    <p>One more note: To compute \(\tt k\), we sum the cardinalities of each set in \(\tt N_k\). I.e., </p>
+    <p>One more note: To compute \(\tt t\), we sum the cardinalities of each set in \(\tt N_t\). I.e., </p>
 
-    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt k = \sum_{i=0}^{len(W)-1}|N_{k, i}|\)</p>
+    <p style = "padding-left: 25px; font-size: 1.25rem;">\(\tt t = \sum_{i=0}^{len(W)-1}|N_{t, i}|\)</p>
 
     <p>Now, let's go back to the recursive algorithm.</p>
 
@@ -2005,95 +2005,184 @@
 
     <table style="align-items: left; display: block; padding: 10px; border: none;">
             <thead>
-                <th>\(\tt |V(N_k)|\)</th>
-                <th>\(\tt N_k\)</th>
-                <th>\(\tt |F^{-1}(N_k)|\)</th>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
             </thead>
             <tbody>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
                 <tr>
-                    <td>\(\tt-1\)</td>
-                    <td>\(\tt{\tt None}\)</td>
-                    <td>\(\tt0\)</td>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
                 </tr>
             </tbody>
         </table>
     </p>
-    <p>As before, each row in the table corresponds to a different \(\tt N_k\).</p>
+    <p>As before, each row in the table corresponds to a different \(\tt N_t\).</p>
 
     <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #2: Fill in the Boundary Conditions</b></p>
 
     <p>We know that \(\tt N_0\) must have 0 nodes elements in it. Since there are two sets in \(\tt N_0\), each corresponding to a different word, but sets should be the empty set. I.e., \(\tt N_0 = [\{\}, \{\}]\)<br>
     Similarly, \(\tt N_{12}\) must all all of the node elements, so we know \(N_{12} = [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\).<br>
-    Note that \(\tt V(N_0) = N_0\) and \(\tt F^{-1}(N_0) = N_q\) in all cases. Similarly, \(\tt V(N_{2q}) = N_q)\) and \(\tt F^{-1}(N_{2q} = N_{2q})\) for all values of \(\tt q\).
+    Note that \(\tt V(N_0) = N_0\) and \(\tt F^{-1}(N_0) = N_q\) in all cases. Similarly, \(\tt V(N_{2q}) = N_q\) and \(\tt F^{-1}(N_{2q}) = N_{2q}\) for all values of \(\tt q\).<br>
+    Therefore, are table becomes:
+    </p>
+    <p>
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{\}]\)</td>
+                    <td>\(\tt 6\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 6\)</td>
+                    <td>\(\tt [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 12\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #3: Find \(\tt N_q\) (\(\tt N_6\))</b></p>
+
+    <p>To find \(\tt N_6\), we apply \(\tt V\) to BOTH sets of nodes in \(\tt N_{12}\) at the same time. The rules for the application of \(\tt V\) to a single word is the same as in the previous example.</p>
+
+    <p>
+        \(\tt V(N_6)  = [V(N_{12, 0}), V(N_{12, 1})]\). So, for each \(\tt V(N_{12, i})\), we find the set of integers whose corresponding character is proceeded by a \(\tt V\), accounting for wrap-around. <br>
+        This give use the following:
     </p>
 
+    <p style="padding-left: 20px;">\(\tt w_0: \quad\quad F\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{V}\quad F\quad \textcolor{lightgrey}{F}\quad \textcolor{lightgrey}{V}\)<br>\(\tt i_0: \quad\quad 0\quad \textcolor{lightgrey}{1}\quad \textcolor{lightgrey}{2}\quad 3\quad \textcolor{lightgrey}{4}\quad \textcolor{lightgrey}{5}\)</p>
 
+    <p>So, \(\tt V(N_{12, 0}) = \{1, 3\}\)</p>
 
+    <p style="padding-left: 20px;">\(\tt w_1: \quad\quad F\quad \textcolor{lightgrey}{V}\quad V\quad F\quad \textcolor{lightgrey}{V}\quad V\)<br>\(\tt i_1: \quad\quad 0\quad \textcolor{lightgrey}{1}\quad 2\quad 3\quad \textcolor{lightgrey}{4}\quad 5\)</p>
 
+    <p>And \(\tt V(N_{12, 1}) = \{0, 2, 3, 5\}\). Thus \(V(N_{12}) = N_6 = [\{0, 3\}, \{0, 2, 3, 5\}]\). <br>
+    Note that \(\tt |V(N_{12, 0})| = 2\) and \(\tt |V(N_{12, 1})| = 4\). This is how we get \(\tt t = 6\), because 6 is the sum of the cardinalities of the inner sets.
+    </p>
 
-
-
-
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #4: Begin the recursion with \(\tt N_q\) (\(\tt N_6\))</b></p>
 
 
     <h2 id="Ex3_Heading"><u>Example #3: A Stratum With Three Words</u></h2>
@@ -2373,7 +2462,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`k = 10 : Signature (4, 1), Gamma Index: 3`);
+                .text(`t = 10 : Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg4.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
@@ -2455,7 +2544,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`k = 5 : Signature (4, 1), Gamma Index: 3`);
+                .text(`t = 5 : Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg5.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
@@ -2537,7 +2626,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`k = 2 : Signature (4, 1), Gamma Index: 3`);
+                .text(`t = 2 : Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg6.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
@@ -2619,7 +2708,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`k = 5 : Signature (4, 1), Gamma Index: 3`);
+                .text(`t = 5 : Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg7.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
@@ -2701,7 +2790,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`k = 8 : Signature (4, 1), Gamma Index: 3`);
+                .text(`t = 8 : Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg8.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
@@ -2783,7 +2872,7 @@
                 .attr("font-size", "20px")
                 .style("dominant-baseline", "middle")
                 .style("fill", "black")
-                .text(`k = 8 : Signature (4, 1), Gamma Index: 3`);
+                .text(`t = 8 : Signature (4, 1), Gamma Index: 3`);
 
             // Put 10 nodes uniformly in a circle
             svg9.append("circle").attr("cx", 250).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3).attr("opacity", 0.1);
@@ -2830,9 +2919,9 @@
 
             // Recursion Tree
             var width = 750;
-            var height = 950;
-            let ex1_RT = d3.select(`#One_Word_RT`);
-            let svgRT = ex1_RT.append("svg")
+            var height =950;
+            let ex1_Rt =d3.select(`#One_Word_RT`);
+            let svgRt =ex1_RT.append("svg")
                 .attr("width", width)
                 .attr("height", height);
 
@@ -2874,77 +2963,77 @@
             svgRT.append("line").attr("x1", width/2).attr("x2", width/2-50).attr("y1", 100).attr("y2", 170).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2).attr("x2", width/2+50).attr("y1", 100).attr("y2", 170).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2).attr("cy", 100).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 5`);
+            svgRT.append("text").attr("x", width/2).attr("y", 100).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 5`);
 
             svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-125).attr("y1", 200).attr("y2", 270).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-25).attr("y1", 200).attr("y2", 270).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2-75).attr("cy", 200).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-75).attr("y", 200).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 2`);
+            svgRT.append("text").attr("x", width/2-75).attr("y", 200).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 2`);
 
             svgRT.append("circle").attr("cx", width/2+75).attr("cy", 200).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2+75).attr("y", 200).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 8`);
+            svgRT.append("text").attr("x", width/2+75).attr("y", 200).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 8`);
 
             svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-200).attr("y1", 300).attr("y2", 370).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-100).attr("y1", 300).attr("y2", 370).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2-150).attr("cy", 300).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-150).attr("y", 300).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 1`);
+            svgRT.append("text").attr("x", width/2-150).attr("y", 300).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 1`);
 
             svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-125).attr("y1", 400).attr("y2", 470).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2-75).attr("x2", width/2-25).attr("y1", 400).attr("y2", 470).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2).attr("cy", 300).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2).attr("y", 300).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 6`);
+            svgRT.append("text").attr("x", width/2).attr("y", 300).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 6`);
 
             svgRT.append("circle").attr("cx", width/2-225).attr("cy", 400).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-225).attr("y", 400).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 0`);
+            svgRT.append("text").attr("x", width/2-225).attr("y", 400).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 0`);
             
             svgRT.append("circle").attr("cx", width/2-75).attr("cy", 400).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-75).attr("y", 400).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 6`);
+            svgRT.append("text").attr("x", width/2-75).attr("y", 400).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 6`);
 
             svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-250).attr("y1", 500).attr("y2", 570).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2-150).attr("x2", width/2-130).attr("y1", 500).attr("y2", 560).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2-150).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-150).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 3`);
+            svgRT.append("text").attr("x", width/2-150).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 3`);
 
             svgRT.append("line").attr("x1", width/2).attr("x2", width/2-25).attr("y1", 500).attr("y2", 560).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2).attr("x2", width/2+100).attr("y1", 500).attr("y2", 570).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2).attr("cy", 500).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 8`);
+            svgRT.append("text").attr("x", width/2).attr("y", 500).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 8`);
 
             svgRT.append("circle").attr("cx", width/2-275).attr("cy", 600).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-275).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 1`);
+            svgRT.append("text").attr("x", width/2-275).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 1`);
 
             svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-175).attr("y1", 600).attr("y2", 670).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-75).attr("y1", 600).attr("y2", 670).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2-125).attr("cy", 600).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-125).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 7`);
+            svgRT.append("text").attr("x", width/2-125).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 7`);
 
             svgRT.append("circle").attr("cx", width/2-25).attr("cy", 600).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-25).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 4`);
+            svgRT.append("text").attr("x", width/2-25).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 4`);
 
             svgRT.append("circle").attr("cx", width/2+125).attr("cy", 600).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2+125).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 9`);
+            svgRT.append("text").attr("x", width/2+125).attr("y", 600).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 9`);
 
             svgRT.append("circle").attr("cx", width/2-200).attr("cy", 700).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-200).attr("y", 700).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 3`);
+            svgRT.append("text").attr("x", width/2-200).attr("y", 700).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 3`);
             
             svgRT.append("line").attr("x1", width/2-50).attr("x2", width/2-100).attr("y1", 700).attr("y2", 770).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2-50).attr("x2", width/2).attr("y1", 700).attr("y2", 770).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2-50).attr("cy", 700).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-50).attr("y", 700).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 9`);
+            svgRT.append("text").attr("x", width/2-50).attr("y", 700).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 9`);
 
             svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-175).attr("y1", 800).attr("y2", 870).attr("stroke", "purple").attr("stroke-width", 3).attr("marker-end", "url(#arrowV)");
             svgRT.append("line").attr("x1", width/2-125).attr("x2", width/2-75).attr("y1", 800).attr("y2", 870).attr("stroke", "orange").attr("stroke-width", 3).attr("marker-end", "url(#arrowF)");
             svgRT.append("circle").attr("cx", width/2-125).attr("cy", 800).attr("r", 30).style("fill", "white").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-125).attr("y", 800).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 4`);
+            svgRT.append("text").attr("x", width/2-125).attr("y", 800).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 4`);
 
             svgRT.append("circle").attr("cx", width/2+25).attr("cy", 800).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2+25).attr("y", 800).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 10`);
+            svgRT.append("text").attr("x", width/2+25).attr("y", 800).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 10`);
 
             svgRT.append("circle").attr("cx", width/2-200).attr("cy", 900).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-200).attr("y", 900).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 2`);
+            svgRT.append("text").attr("x", width/2-200).attr("y", 900).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 2`);
 
             svgRT.append("circle").attr("cx", width/2-50).attr("cy", 900).attr("r", 30).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
-            svgRT.append("text").attr("x", width/2-50).attr("y", 900).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`k = 7`);
+            svgRT.append("text").attr("x", width/2-50).attr("y", 900).attr("text-anchor", "middle").attr("font-size", "20px").style("dominant-baseline", "middle").style("fill", "black").text(`t = 7`);
 
             svgRT.append("text").attr("x", width/2 + 100).attr("y", 300).attr("text-anchor", "left").attr("font-size", "24px").style("dominant-baseline", "left").style("fill", "black").text(`Legend`);
             svgRT.append("circle").attr("cx", width/2 + 120).attr("cy", 350).attr("r", 20).style("fill", "grey").attr("stroke", "black").attr("stroke-width", 3);
