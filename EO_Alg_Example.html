@@ -22,16 +22,15 @@
 
     <h1>Final Sequence Algorithm Example</h1>
 
-    <p>The Final Sequence Algorithm used to generate the EO Types found in the <a href="index.html">Unitary Database</a> was
+    <p>The Final Sequence Algorithm used to generate the final sequences found in the <a href="index.html">Unitary Database</a> was
         implemented using
         <a href="https://www.geeksforgeeks.org/dsa/what-is-memoization-a-complete-tutorial/">Dynamic Programming</a> via
         Python3 code.
-        We will be walking through three examples:
+        We will be walking through two examples:
     </p>
     <ul style="list-style-type: disc;">
         <li><a href="#Ex1_Heading">A stratum corresponding to only one word</a></li>
         <li><a href="#Ex2_Heading">A stratum corresponding to two words (In Progress)</a></li>
-        <li><a href="#Ex3_Heading">A stratum corresponding to three words (Not Done)</a></li>
     </ul>
     <p>
         From these examples, a pattern will start to emerge which will generalize over any number of words.
@@ -1838,7 +1837,7 @@
 
     <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #5: Fill in the Rest of Column 0 of \(\tt EO\_Table\), if Applicable</b></p>
 
-    <p>If we have reached the end of the recursive function and there are still some rows in \{\tt EO\_Table\} that have not been visited, used the symmtry properties to fill in the rest of Column 0 using the rules:
+    <p>If we have reached the end of the recursive function and there are still some rows in \(\tt EO\_Table\) that have not been visited, use the symmetry properties to fill in the rest of Column 0 using the rules:
        <ul style="padding-left: 20px;">
             <li>\(\tt |N_{t+1}| - |N_{t}| \in \{0, 1\} \forall t \in \mathbb{Z}, 0 \leq t < 2q\)</li>
             <li>\(\tt |N_{t+1}| - |N_t| = 1 - |N_{2q - t+1}| - |N_{2q-t}|\)</li>
@@ -2789,7 +2788,7 @@
         </table>
     </p>
 
-    Recursively call the function on \(\tt N_8\).
+    <p>Recursively call the function on \(\tt N_8\).</p>
 
     <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8 \rightarrow V(N_8) = N_4 \rightarrow F^{-1}(N_4) = N_8\)</b></p>
 
@@ -2797,23 +2796,451 @@
 
     <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8 \rightarrow V(N_8) = N_4\)</b></p>
 
-    <p>We are back at the recursive call for \(\tt N_4 = [\{\}, \{0, 2, 3, 5\}]\). Both \(\tt V(N_4)\) and \(F^{-1}(N_4)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we stop recursing and go back to the previous recursive call.</p>
+    <p>We are back at the recursive call for \(\tt N_4 = [\{\}, \{0, 2, 3, 5\}]\). Both \(\tt V(N_4)\) and \(\tt F^{-1}(N_4)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). Since there is nothing left to do at this step, we stop recursing and go back to the previous recursive call.</p>
 
     <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8\)</b></p>
 
     <p>
-        We are back at the recursive call for \(\tt N_8 = [\{0, 3\}, \{0, 1, 2, 3, 4, 5\}].\)
+        We are back at the recursive call for \(\tt N_8 = [\{0, 3\}, \{0, 1, 2, 3, 4, 5\}]\). We've already computed and recursed on \(\tt V(N_8)\), so now we need to compute \(\tt F^{-1}(N_8)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_8) = [\{0, 3\} \cup \{0, 3\} \cup \{1, 4\}, \{0, 1, 2, 3, 4, 5\} \cup \{0, 1, 2, 3, 4, 5\} \cup \{0, 1, 2, 3, 4, 5\}] = [\{0, 1, 3, 4\}, \{0, 1, 2, 3, 4, 5\}] = N_{10}\).<br>
+        Set \(\tt EO\_Table[8][2] = 10\). The table now looks like:
     </p>
 
+    <p>
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{\}]\)</td>
+                    <td>\(\tt 6\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{0, 3\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 4\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 10\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 6\)</td>
+                    <td>\(\tt [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 12\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
 
+    <p>Recursively call the function on \(\tt N_{10}\)</p>
 
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8 \rightarrow F{-1}(N_8) = N_{10}\)</b></p>
 
+    <p>
+        Now we are at \(\tt N_{10} = [\{0, 1, 3, 4\}, \{0, 1, 2, 3, 4, 5\}]\). \(\tt EO\_Table[10][1] == None\), so we can continue.<br>
+        Set \(\tt EO\_Table[10][1] = N_{10}\), and compute \(\tt V(N_{10}) = [\{0, 1, 3, 4\} \cap \{0, 3\} \cap \{1, 2, 4, 5\}, \{0, 1, 2, 3, 4, 5\} \cap \{0, 2, 3, 5\} \cap \{0, 1, 2, 3, 4, 5\}] = [\{\}, \{0, 2, 3, 5\}] = N_4\).<br>
+        Set \(\tt EO\_Table[10][0] = 4\). The table now looks like:
+    </p>
 
+    <p>
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{\}]\)</td>
+                    <td>\(\tt 6\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{0, 3\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 4\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 10\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 4\)</td>
+                    <td>\(\tt [\{0, 1, 3, 4\} \cap \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 6\)</td>
+                    <td>\(\tt [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 12\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
 
+    <p>Recursively call the funciton on \(\tt N_{4}\).</p>
 
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8 \rightarrow F^{-1}(N_8) = N_{10} \rightarrow V(N_{10}) = N_4\)</b></p>
 
+    <p>Now we are at \(\tt N_4 = [\{\}, \{0, 2, 3, 5\}]\). \(\tt EO\_Table[4][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
 
-    <h2 id="Ex3_Heading"><u>Example #3: A Stratum With Three Words</u></h2>
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8 \rightarrow F^{-1}(N_8) = N_{10}\)</b></p>
+
+    <p>
+        We are back at the recursive call for \(\tt N_{10} = [\{0, 1, 3, 4\}, \{0, 1, 2, 3, 4, 5\}]\). We've already computed and recursed on \(\tt V(N_{10})\), so now we compute \(\tt F^{-1}(N_{10})\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_{10}) = [\{0, 1, 3, 4\} \cup \{0, 3\}, \cup \{1, 2, 4, 5\}, \{0, 1, 2, 3, 4, 5\} \cup \{0, 2, 3, 5\} \cup \{0, 1, 2, 3, 4, 5\}] = [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}] = N_{12}\).
+        Set \(\tt EO\_Table[10][2] = 12\). The table now looks like:
+    </p>
+
+    <p>
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{\}]\)</td>
+                    <td>\(\tt 6\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{0, 3\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 4\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 10\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 4\)</td>
+                    <td>\(\tt [\{0, 1, 3, 4\} \cap \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 12\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 6\)</td>
+                    <td>\(\tt [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 12\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(\tt N_{12}\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8 \rightarrow F^{-1}(N_8) = N_{10} \rightarrow F^{-1}(N_{10}) = N_{12}\)</b></p>
+
+    <p>Now, we are at \(\tt N_{12} = [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\). \(\tt EO\_Table[12][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8 \rightarrow F^{-1}(N_8) = N_{10}\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_{10} = [\{0, 1, 3, 4\}, \{0, 1, 2, 3, 4, 5\}]\). Both \(\tt V(N_{10})\) and \(\tt F^{-1}(N_{10})\) have been computed, recursed on, and stored in \(\tt EO\_Table\).
+        Since there is nothing left to do at this step, we stop recursing and go back to the previous recursive call.
+    </p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2 \rightarrow F^{-1}(N_2) = N_8\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_{8} = [\{0, 3\}, \{0, 1, 2, 3, 4, 5\}]\). Both \(\tt V(N_{8})\) and \(\tt F^{-1}(N_{8})\) have been computed, recursed on, and stored in \(\tt EO\_Table\).
+        Since there is nothing left to do at this step, we stop recursing and go back to the previous recursive call.
+    </p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow V(N_6) = N_2\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_{2} = [\{\}, \{0, 3\}]\). Both \(\tt V(N_{2})\) and \(\tt F^{-1}(N_{2})\) have been computed, recursed on, and stored in \(\tt EO\_Table\).
+        Since there is nothing left to do at this step, we stop recursing and go back to the previous recursive call.
+    </p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_{6} = [\{0, 3\}, \{0, 2, 3, 5\}]\). We've already computed and recursed on \(\tt V(N_6)\), so now we need to compute \(\tt F^{-1}(N_6)\) and recurse on the result.<br>
+        We get \(\tt F^{-1}(N_6) = [\{0, 3\} \cup \{0, 3\} \cup \{1, 4\}, \{0, 2, 3, 5\} \cup \{0, 2, 3, 5\} \cup \{0, 1, 3, 4\}] = [\{0, 1, 3, 4\}, \{0, 1, 2, 3, 4, 5\}] = N_{10}\).<br>
+        Set \(\tt EO\_Table[6][2] = 10\). The table now looks like:
+    </p>
+
+    <p>
+        <table style="align-items: left; display: block; padding: 10px; border: none;">
+            <thead>
+                <th>\(\tt |V(N_t)|\)</th>
+                <th>\(\tt N_t\)</th>
+                <th>\(\tt |F^{-1}(N_t)|\)</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{\}]\)</td>
+                    <td>\(\tt 6\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 0\)</td>
+                    <td>\(\tt [\{\}, \{0, 3\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 8\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 2\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 2, 3, 5\}]\)</td>
+                    <td>\(\tt 10\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 4\)</td>
+                    <td>\(\tt [\{0, 3\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 10\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 4\)</td>
+                    <td>\(\tt [\{0, 1, 3, 4\} \cap \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 12\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt -1\)</td>
+                    <td>\(\tt None\)</td>
+                    <td>\(\tt 0\)</td>
+                </tr>
+                <tr>
+                    <td>\(\tt 6\)</td>
+                    <td>\(\tt [\{0, 1, 2, 3, 4, 5\}, \{0, 1, 2, 3, 4, 5\}]\)</td>
+                    <td>\(\tt 12\)</td>
+                </tr>
+            </tbody>
+        </table>
+    </p>
+
+    <p>Recursively call the function on \(N_{10}\).</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6 \rightarrow F^{-1}(N_6) = N_{10}\)</b></p>
+
+    <p>Now, we are at \(\tt N_{10} = [\{0, 1, 3, 4\}, \{0, 1, 2, 3, 4, 5\}]\). \(\tt EO\_Table[10][1] \neq None\), so we stop recursing and go back to the previous recursive call.</p>
+
+    <p style="font-size: 1.15rem;"><b><u>Recursion Path:</u> \(\tt N_6\)</b></p>
+
+    <p>We are back at the recursive call for \(\tt N_6 = [\{0, 3\}, \{0, 2, 3, 5\}]\). Both \(\tt V(N_6)\) and \(\tt F^{-1}(N_6)\) have been computed, recursed on, and stored in \(\tt EO\_Table\). 
+        Since there is nothing left to do at this step, we stop recursing and go back to the previous recursive call.
+    </p>
+
+    <p style="padding-left: 5px; font-size: 1.25rem;"><b>Step #5: Fill in the Rest of the First Column</b></p>
+
+    <p>We have finished our recursive algorithm. The purpose of this was to find the final sequence \(\tt [v_1, v_2, \ldots, v_{2q}]\), which is stored in the first column of \(\tt EO\_Table\), removing the first row.<br>
+    However, in this case, the final sequence is incomplete. Currently, we have: \(\tt [?, 0, ?, 2, ?, 2, ?, 4, ?, 4, ?, 6]\). Our goal is to fill in those blanks.</p>
+
+    <p>
+        To do this, we use the following properties:
+    </p>
+
+    <ol type="1" style="padding-left: 20px;">
+        <li>\(\tt v_t - v_{t-1} \in \{0, 1\}\)
+            <ol type="a" style="padding-left: 40px;">
+                <li>In the code, we can say that if \(\tt v_t == -1\), and \(\tt v_{t-i} == v_{t+j}\), where \(\tt i\) and \(\tt j\) are positive integers, then \(\tt v_t = v_{t-i} = v_{t + j}\).</li>
+                <li>Similarly, if \(\tt v_{t+1} - v_{t-1} = 2\), then \(\tt v_t = v_{t-1}+1\)</li>
+            </ol>
+        </li>
+        <li>\(\tt \text{\tt if } v_t - v_{t-1} == 0 \text{\tt, then } v_{2q-t+1} - v_{2q-t} == 1\)</li>
+        <li>\(\tt \text{\tt if } v_t - v_{t-1} == 1 \text{\tt, then } v_{2q-t+1} - v_{2q-t} == 0\)</li>
+    </ol>
+
+    <p>We go through our current final sequence first from start to end, filling in spots based on the criteria above.<br>
+    Next, we go through our final sequence from the end to the beginnind, filling empty spots based on the criteria above.</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [? \quad 0 \quad ? \quad 2 \quad ? \quad 2 \quad ? \quad 4 \quad ? \quad 4 \quad ? \quad 6]\)<br>
+    \(\tt \hskip 0em~\uparrow\)</p>
+
+    <p>\(\tt v_1\) in this case is unknown, but we know \(\tt v_0 = 0\) as a boundary condition, and \(\tt v_2 = 0\). Therefore, \(\tt v_1 = 0\)</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [0 \quad 0 \quad ? \quad 2 \quad ? \quad 2 \quad ? \quad 4 \quad ? \quad 4 \quad ? \quad 6]\)<br>
+    \(\tt \hskip 0em~\quad\hskip .1em~\quad\hskip 0.2em~\uparrow\)</p>
+
+    <p>\(\tt v_3\) is unknown, but since \(\tt v_4 - v_2 = 2\), then \(\tt v_3 = v_2 + 1\). Therefore, \(\tt v_3 = 1\).</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [0 \quad 0 \quad 1 \quad 2 \quad ? \quad 2 \quad ? \quad 4 \quad ? \quad 4 \quad ? \quad 6]\)<br>
+    \(\tt \hskip 0em~\quad\hskip .1em~\quad\hskip 0.2em~\quad\quad\hskip 0.7em~\uparrow\)</p>
+
+    <p>\(\tt v_5\) is unknown, but since \(\tt v_6-v_4 = 0\), \(\tt v_5 = v_4 = v_6\).</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [0 \quad 0 \quad 1 \quad 2 \quad 2 \quad 2 \quad ? \quad 4 \quad ? \quad 4 \quad ? \quad 6]\)<br>
+    \(\tt \hskip 0em~\quad\hskip .1em~\quad\hskip 0.2em~\quad\quad\hskip 0.7em~\quad\quad\hskip 0.7em~\uparrow\)</p>
+
+    <p>\(\tt v_7\) is unknown, but since \(\tt v_8 - v_6 = 2\), then \(\tt v_7 = v_6 + 1\). Therefore, \(\tt v_7 = 3\).</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [0 \quad 0 \quad 1 \quad 2 \quad 2 \quad 2 \quad 3 \quad 4 \quad ? \quad 4 \quad ? \quad 6]\)<br>
+    \(\tt \hskip 0em~\quad\hskip .1em~\quad\hskip 0.2em~\quad\quad\hskip 0.7em~\quad\quad\hskip 0.7em~\quad\quad\hskip 0.8em~\uparrow\)</p>
+
+    <p>\(\tt v_9\) is unknown, but since \(\tt v_{10}-v_8 = 0\), \(\tt v_9 = v_{10} = v_8\).</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [0 \quad 0 \quad 1 \quad 2 \quad 2 \quad 2 \quad 3 \quad 4 \quad 4 \quad 4 \quad ? \quad 6]\)<br>
+    \(\tt \hskip 0em~\quad\hskip .1em~\quad\hskip 0.2em~\quad\quad\hskip 0.7em~\quad\quad\hskip 0.7em~\quad\quad\hskip 0.8em~\quad\quad\hskip 0.7em~\uparrow\)</p>
+
+    <p>\(\tt v_{11}\) is unknown, but since \(\tt v_{12} - v_{10} = 2\), then \(\tt v_{11} = v_{10} + 1\). Therefore, \(\tt v_{11} = 5\).</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [0 \quad 0 \quad 1 \quad 2 \quad 2 \quad 2 \quad 3 \quad 4 \quad 4 \quad 4 \quad 5 \quad 6]\)</p>
+
+    <p>In the code, we perform this sweep one more time from the end of the sequence to the beginning, just in case any spots were missed. But for this example, we end up with the final sequence:</p>
+
+    <p style="padding-left: 20px; font-size: 1.25rem;">\(\tt [0 \quad 0 \quad 1 \quad 2 \quad 2 \quad 2 \quad 3 \quad 4 \quad 4 \quad 4 \quad 5 \quad 6]\)</p>
+
+    <p><b>If a strata contains more than two words, the process to compute the final sequence is the same as in the 2-word algorithm.</b></p>
 
     <script>
         draw_example1();
