@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- IMPORT JAVASCRIPT-->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <!-- To import the "?" symbol-->
+    <!-- IMPORT CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="database_style.css">
+</head>
+
+<body>
+
+    <div class="database-nav">
+        <a href="index.html"><b>Unitary Database</b></a>
+        <a href="stratification_diagrams.html"><b>Stratification Diagrams</b></a>
+        <a href="EO_Strata_Database.html"><b>Siegel Modular Variety Database</b></a>
+        <a href="EO_Alg_Example.html"><b>Final Sequence Algorithm Examples</b></a>
+        <a class="active" href="Weyl_Example.html"><b>Weyl Group Coset Example</b></a>
+    </div>
+
+    <h1>Weyl Group Coset Example</h1>
+
+    <p>
+        Let's consider the stratum in \(\mathcal{A}_5\) with the elementary sequence \([0, 0, 0, 0, 1]\). The final sequence, using the anti-symmetric propoerty is \([0, 0, 0, 0, 1, 1, 2, 3, 4, 5]\).<br>
+        Then we can create the \(\delta\) sequence, which tracks the jumps as \(0\) and non-jumps as \(1\). In other words, \(\delta(i) = 1 - EO(i+1) + EO(i)\).<br>
+        For our example, that gives us:
+    </p>
+
+    <p style="padding-left: 20px;">
+        \(\delta = [1, 1, 1, 1, 0, 1, 0, 0, 0, 0]\)
+    </p>
+
+    <p>
+        Going from \(\delta\) to \(w_{\delta} \in ^JW\), we can use the function
+    </p>
+
+    <p style="padding-left: 20px;">
+        \(w_{\delta}(i) - \begin{cases}\sum_{j=1}^i \delta_i & \delta_i=1\\ g+1+\sum_{j=1}^i (1-\delta_j) & \delta_i = 0\end{cases}\)
+    </p>
+
+    <p>
+        to obtain
+    </p>
+
+    <p style="padding-left: 20px;">
+        \(w_{\delta} = [1, 2, 3, 4, 6, 5, 7, 8, 9, 10]\),
+    </p>
+
+    <p>
+        the cycle \(5, 6\), and determine that the multiset of words is \(FFVV, FV, FV, FV\).
+    </p>
+</body>
+
+</html>
