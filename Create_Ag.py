@@ -118,6 +118,10 @@ def create_diagram(weyl_coset):
             diagram[j].append((weyl_coset[weyl_coset.index(j-g)], "V"))
             
     return diagram
+
+# The dimension of the stratum is the sum of the values in the elementary sequence
+def stratum_dim(elem_seq):
+    return sum(elem_seq[:len(elem_seq)//2])
         
 
 # Generate information for all possible Elementary Sequences in Ag
@@ -162,7 +166,8 @@ def generate_Ag(g):
                                                         "Indecomposable":Indecomposable,
                                                         "Unitary_Signatures":[],
                                                         "Unitary_Indices":[],
-                                                        "Unitary_StratumDim":[]}
+                                                        "Unitary_StratumDim":[],
+                                                        "Stratum_Dim":stratum_dim(EO_type)}
         
         
     # Find Unitary Signatures that map to these non-unitary variants

@@ -95,26 +95,26 @@ async function filter_data() {
     var draw_matrices = document.getElementById("display_matrices").checked;
 
     var head_row = String.raw`<tr>
-                <th>Dimension \(q\) <div class="tooltip"><i class="fa fa-question-circle" id="q-info"></i><span class="tooltiptext">Dimension of parametrized abelian varieties.</span></div></th>
-                <th>Signature <div class="tooltip"><i class="fa fa-question-circle" id="signature-info"></i><span class="tooltiptext">Signature of general unitary group in the Shimura datum defining the unitary Shimura variety</span></div></th>
-                <th>\(\gamma\) Indices <div class="tooltip"><i class="fa fa-question-circle" id="indices-info"></i><span class="tooltiptext">\(1 \leq u_1 < \cdots < u_b \leq q\) such that \(\gamma(u_i) = i\)</span></div></th>
-                <th>Stratum Dimension <div class="tooltip"><i class="fa fa-question-circle" id="stratumdim-info"></i><span class="tooltiptext">\(\mathcal{l}(\gamma) = \sum_{i = 1}^b u_i - \frac{b(b+1)}{2}\)</span></div></th>
-                <th>Word(s) <div class="tooltip"><i class="fa fa-question-circle" id="words-info"></i><span class="tooltiptext">Multisets of primitive words in the alphabet \(\{F, V\}\), where the primitive words up to a rotation corresponding to isomorphism classes of indecomposible \(BT_1\) modules.</span></div></th>
-                <th>Final Sequence <div class="tooltip"><i class="fa fa-question-circle" id="EOType-info"></i><span class="tooltiptext">\([v_1, v_2, \ldots, v_{2q}]\) such that \(\nu_t = \text{dim}_{k}(N_t)\), where \(0 = N_0 \subseteq N_1 \subseteq \cdots \subseteq N_{2q} = N\) is a final filtration of the underlying polarized \(BT_1\) module.</span></div></th>
-                <th>Harashita Slope <div class="tooltip"><i class="fa fa-question-circle" id="HS-info"></i><span class="tooltiptext">The first slope of the generic Newton Polygon in \(A_q\). It serves as a lower bound for the first slope in any Newton Polygon in \(M(q-b, b)_{\gamma}.\)</span></div></th>
-                <th>TL Slope <div class="tooltip"><i class="fa fa-question-circle" id="TL-info"></i><span class="tooltiptext">The slope sequence of the Newton Polygon associated with the tautological lift.</span></div></th>
-                <th>Indecomposable <div class="tooltip"><i class="fa fa-question-circle" id="indecomposable-info"></i><span class="tooltiptext">Indicates whether the unitary \(BT_1\) module associated to \(M(q-b, b)_{\gamma}\) is indecompable.</span></div</th>
-                <th>SS Locus <div class="tooltip"><i class="fa fa-question-circle" id="SSLocus-info"></i><span class="tooltiptext">The interaction between the given stratum and the Super Singular Locus. Interactions are determined using both the Harashita Slope and TL Slopes.</span></div></th>`;
+                <th>Dimension \(q\) <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Dimension of parametrized abelian varieties.</span></div></th>
+                <th>Signature <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Signature of general unitary group in the Shimura datum defining the unitary Shimura variety</span></div></th>
+                <th>\(\gamma\) Indices <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Indices \(u_i\) where \(1 \leq u_1 < \cdots < u_b \leq q\) such that \(\gamma(u_i) = i\)</span></div></th>
+                <th>Stratum Dimension <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">\(\mathcal{l}(\gamma) = \sum_{i = 1}^b u_i - \frac{b(b+1)}{2}\)</span></div></th>
+                <th>Word(s) <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Multisets of primitive words in the alphabet \(\{F, V\}\), where the primitive words up to a rotation corresponding to isomorphism classes of indecomposible \(BT_1\) modules.</span></div></th>
+                <th>Final Sequence <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">\([v_1, v_2, \ldots, v_{2q}]\) such that \(\nu_t = \text{dim}_{k}(N_t)\), where \(0 = N_0 \subseteq N_1 \subseteq \cdots \subseteq N_{2q} = N\) is a final filtration of the underlying polarized \(BT_1\) module.</span></div></th>
+                <th>Harashita Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The first slope of the generic Newton Polygon in \(A_q\). It serves as a lower bound for the first slope in any Newton Polygon in \(M(q-b, b)_{\gamma}.\)</span></div></th>
+                <th>TL Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The slope sequence of the Newton Polygon associated with the tautological lift.</span></div></th>
+                <th>Indecomposable <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Indicates whether the unitary \(BT_1\) module associated to \(M(q-b, b)_{\gamma}\) is indecompable.</span></div</th>
+                <th>SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The interaction between the given stratum and the Super Singular Locus. Interactions are determined using both the Harashita Slope and TL Slopes.</span></div></th>`;
             MathJax.typeset();
     if (draw_matrices){
         head_row += String.raw`
-                <th>F Matrix <div class="tooltip"><i class="fa fa-question-circle" id="FMatrix-info"></i><span class="tooltiptext">The adjacency matrix of the \(F\) edges in the Kraft Diagram associated with the given stratum.</span></div></th>
-                <th>V Matrix <div class="tooltip"><i class="fa fa-question-circle" id="VMatrix-info"></i><span class="tooltiptext">The adjacency matrix of the \(V\) edges in the Kraft Diagram associated with the given stratum.</span></div></th>
+                <th>F Matrix <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The adjacency matrix of the \(F\) edges in the Kraft Diagram associated with the given stratum.</span></div></th>
+                <th>V Matrix <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The adjacency matrix of the \(V\) edges in the Kraft Diagram associated with the given stratum.</span></div></th>
                 `;
         MathJax.typeset();
     }
     if (draw_diagrams){
-        head_row += String.raw`<th>Kraft Diagram <div class="tooltip"><i class="fa fa-question-circle" id="KraftDiagram-info"></i><span class="tooltiptext">A \(BT_1\) module exhibited as a directed graph.</span></div></th>`;
+        head_row += String.raw`<th>Kraft Diagram <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">A \(BT_1\) module exhibited as a directed graph.</span></div></th>`;
         MathJax.typeset();
     } 
     head_row += `</tr>`

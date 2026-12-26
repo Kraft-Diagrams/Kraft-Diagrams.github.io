@@ -7,6 +7,7 @@
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <!-- IMPORT CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="database_style.css">
 </head>
 
@@ -41,6 +42,16 @@
                 <option value="9">9</option>
                 <option value="10">10</option>
             </select>
+        </p>
+
+        <p>
+            Sort by Stratum Dimension (Select -1 for All)
+            <select name="sd_filter" id="sd_filter" onchange="filter_data()">
+                <option value="eq" selected="selected">=</option>
+                <option value="le">&le;</option>
+                <option value="ge">&ge;</option>
+            </select>
+            <input type="number" id="StratumDim" name="StratumDim" min="-1" value="-1" onchange="filter_data()">
         </p>
 
         <p>
