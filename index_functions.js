@@ -100,11 +100,11 @@ async function filter_data() {
                 <th>\(\gamma\) Indices <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Indices \(u_i\) where \(1 \leq u_1 < \cdots < u_b \leq q\) such that \(\gamma(u_i) = i\)</span></div></th>
                 <th>Stratum Dimension <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">\(\mathcal{l}(\gamma) = \sum_{i = 1}^b u_i - \frac{b(b+1)}{2}\)</span></div></th>
                 <th>Word(s) <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Multisets of primitive words in the alphabet \(\{F, V\}\), where the primitive words up to a rotation corresponding to isomorphism classes of indecomposible \(BT_1\) modules.</span></div></th>
-                <th>Final Sequence <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">\([v_1, v_2, \ldots, v_{2q}]\) such that \(\nu_t = \text{dim}_{k}(N_t)\), where \(0 = N_0 \subseteq N_1 \subseteq \cdots \subseteq N_{2q} = N\) is a final filtration of the underlying polarized \(BT_1\) module.</span></div></th>
+                <th>Elementary Sequence <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The first half of the final sequence, which is defined as \([v_1, v_2, \ldots, v_{2q}]\) such that \(\nu_t = \text{dim}_{k}(N_t)\), where \(0 = N_0 \subseteq N_1 \subseteq \cdots \subseteq N_{2q} = N\) is a final filtration of the underlying polarized \(BT_1\) module.</span></div></th>
                 <th>Harashita Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The first slope of the generic Newton Polygon in \(A_q\). It serves as a lower bound for the first slope in any Newton Polygon in \(M(q-b, b)_{\gamma}.\)</span></div></th>
                 <th>TL Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The slope sequence of the Newton Polygon associated with the tautological lift.</span></div></th>
                 <th>Indecomposable <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Indicates whether the unitary \(BT_1\) module associated to \(M(q-b, b)_{\gamma}\) is indecomposable.</span></div></th>
-                <th>SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The interaction between the given stratum and the Super Singular Locus. Interactions are determined using both the Harashita Slope and TL Slopes.</span></div></th>`;
+                <th>SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">"Contained in" means the EO stratum is contained in the supersingular locus; "Not Contained" means the EO stratum intersects but is not contained in the supersingular locus. "Intersects" means that the EO stratum and the supersingular locus have nonempty intersection, but makes no further comment.</span></div></th>`;
             MathJax.typeset();
     if (draw_matrices){
         head_row += String.raw`
@@ -136,6 +136,9 @@ async function filter_data() {
         TL = String.raw`\((${TL}}\)`;
         MathJax.typeset();
 
+        // I only want to first half of the EO Type, because the second half I can base on the symmetry property
+        var Elem_Seq = s.EO_Type.toString().split(',').slice(0, Math.ceil(s.EO_Type.length) / 2).join(", ");
+
         let new_row = String.raw`
                     <tr>
                         <td>${s.q.toString()}</td>
@@ -143,7 +146,7 @@ async function filter_data() {
                         <td>${s.Strata.toString().split(',').join(', ')}</td>
                         <td>${s.StratumDim.toString()}</td>
                         <td>${s.Words.join(', ')}</td>
-                        <td>[${s.EO_Type.toString().split(',').join(', ')}]</td>
+                        <td>[${Elem_Seq}]</td>
                         <td>\(${s.Harashita_Slope.toString().split(',').join('/')}\)</td>
                         <td>[${TL}]</td>
                         <td>${String(s.Indecomposable).charAt(0).toUpperCase() + String(s.Indecomposable).slice(1)}</td>
