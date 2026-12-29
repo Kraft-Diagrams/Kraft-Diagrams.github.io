@@ -222,11 +222,11 @@ async function draw_stratification_diagram() {
 
             // Interior color based on the strata's interaction with the SS Locus
             let color = "white";
-            if (which_strata[0].SS_Locus_Interaction == "Contained In") {
+            if (which_strata[0].SS_Locus_Interaction[1] == "True") {
                 color = "#BFD6A1";
-            } else if (which_strata[0].SS_Locus_Interaction == "Intersects") {
+            } else if (which_strata[0].SS_Locus_Interaction[0] == "True") {
                 color = "#9ACFF1";
-            } else if (which_strata[0].SS_Locus_Interaction == "Disjoint") {
+            } else if (which_strata[0].SS_Locus_Interaction[0] == "False") {
                 color = "#D2D1E2";
             }
 
@@ -326,12 +326,12 @@ async function draw_stratification_diagram() {
             });
 
             let color = "white";
-            if (which_strata[0].SS_Locus_Interaction == "Contained In") {
+            if (which_strata[0].SS_Locus_Interaction[1] == "True") {
                 color = "#BFD6A1";
-            } else if (which_strata[0].SS_Locus_Interaction == "Intersects") {
+            } else if (which_strata[0].SS_Locus_Interaction[0] == "True") {
                 color = "#9ACFF1";
-            } else if (which_strata[0].SS_Locus_Interaction == "Disjoint") {
-                color = "#D2D1E2"
+            } else if (which_strata[0].SS_Locus_Interaction[0] == "False") {
+                color = "#D2D1E2";
             }
 
             // Outline type based on whether it is Indecomposable

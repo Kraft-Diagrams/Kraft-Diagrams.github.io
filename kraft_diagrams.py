@@ -598,15 +598,22 @@ Determine whether a strata intersects, is contained in, is disjoint from, or not
 - If the Hirashita Slope is 1/2, return "Contained In"
 - If 1/2 is in the TL slope, then return "Intersects"
 - If 0 is in the TL slope, then return "Disjoint"
+
+The first return value in the list is for the intersection, the second is for containment
 """
 def SSLocus_Interaction(TL_Slopes, HS_Slope):
-    if HS_Slope == (1, 2):
-        return "Contained In"
-    if TL_Slopes[0][0] == "0":
-        return "Disjoint"
-    if len(TL_Slopes) == 1:
-        return "Intersects"
-    return "Not Contained"
+    if HS_Slope[0] == 0 or TL_Slopes[0][0] == "0": # If the Harashita Slope is 0 or the first TL Slope is 0, it implies Disjoint
+        return ["False", "False"]
+    
+    if HS_Slope == (1, 2): # If the Harashita Slope is 1/2, then it is both Contained In and Intersects
+        return ["True", "True"]
+        
+    if len(TL_Slopes) == 1: # If the TL Slopes are all 1/2, but the Harashita Slope isn't, it implies intersection, but not nessecarily containment
+        return ["True", "Unknown"]
+    
+    # The only remaining case is Intersection unknown, but Containment is guarenteed false
+    return ["Unknown", "False"]
+    
 
 def stratum_dimension(strata, b):
     return sum(strata) - (b*(b+1))//2
@@ -703,6 +710,6 @@ if __name__ == "__main__":
     
     all_strata = pd.DataFrame(all_strata)
     #all_strata.to_csv("All_Strata.csv", index=False)
-    all_strata.to_json("All_Strata.json", orient="records", indent=3)
+    all_strata.to_json("All_Strata.json", orient="records")
     
 

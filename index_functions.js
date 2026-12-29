@@ -91,6 +91,39 @@ async function filter_data() {
         return true;
     });
 
+    // Filter based on the strata's interaction with the SS Locus
+    filtered_strata = filtered_strata.filter(function (element) {
+        var interaction = document.getElementById("SS Locus").value;
+        if (interaction == "all") {
+            return true;
+        }
+
+        if (interaction == "Disjoint" && element.SS_Locus_Interaction[0] == "False" ) {
+            return true;
+        }
+
+        if (interaction == "Contained In" && element.SS_Locus_Interaction[1] == "True") {
+            return true;
+        }
+
+        if (interaction == "Not Contained" && element.SS_Locus_Interaction[1] == "False") {
+            return true;
+        }
+
+        if (interaction == "Containment Unknown" && element.SS_Locus_Interaction[1] == "Unknown") {
+            return true;
+        }
+
+        if (interaction == "Intersects" && element.SS_Locus_Interaction[0] == "True") {
+            return true;
+        }
+
+        if (interaction == "Intersection Unknown" && element.SS_Locus_Interaction[0] == "Unknown") {
+            return true;
+        }
+        return false;
+    });
+
     var draw_diagrams = document.getElementById("display_diagrams").checked;
     var draw_matrices = document.getElementById("display_matrices").checked;
 
@@ -104,7 +137,8 @@ async function filter_data() {
                 <th>Harashita Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The first slope of the generic Newton Polygon in \(A_q\). It serves as a lower bound for the first slope in any Newton Polygon in \(M(q-b, b)_{\gamma}.\)</span></div></th>
                 <th>TL Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The slope sequence of the Newton Polygon associated with the tautological lift.</span></div></th>
                 <th>Indecomposable <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Indicates whether the unitary \(BT_1\) module associated to \(M(q-b, b)_{\gamma}\) is indecomposable.</span></div></th>
-                <th>SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">"Contained in" means the EO stratum is contained in the supersingular locus; "Not Contained" means the EO stratum intersects but is not contained in the supersingular locus. "Intersects" means that the EO stratum and the supersingular locus have nonempty intersection, but makes no further comment.</span></div></th>`;
+                <th>Intersects<br>the SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">"Intersects" means that the EO stratum and the supersingular locus have nonempty intersection, but makes no further comment.</span></div></th>
+                <th>Contained In<br>the SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">"Contained in" means the EO stratum is contained in the supersingular locus; "Not Contained" means the EO stratum intersects but is not contained in the supersingular locus.</span></div></th>`;
             MathJax.typeset();
     if (draw_matrices){
         head_row += String.raw`
@@ -121,15 +155,6 @@ async function filter_data() {
     MathJax.typeset();
     table_head.insertAdjacentHTML("beforeend", head_row);
 
-    // Filter based on the strata's interaction with the SS Locus
-    filtered_strata = filtered_strata.filter(function (element) {
-        var interaction = document.getElementById("SS Locus").value;
-        if (interaction == "all" || interaction == element.SS_Locus_Interaction.toString()) {
-            return true;
-        }
-        return false;
-    });
-
     for (s of filtered_strata) {
         var strata_id = "strata-".concat(s.q.toString().concat('__', s.Strata.toString().split(',').join('_')));
         var TL = s.TL_Slope.toString().split(`, `).join(`}, (`).split(`^`).join(`)^{`);
@@ -138,6 +163,24 @@ async function filter_data() {
 
         // I only want to first half of the EO Type, because the second half I can base on the symmetry property
         var Elem_Seq = s.EO_Type.toString().split(',').slice(0, Math.ceil(s.EO_Type.length) / 2).join(", ");
+
+        var intersects = "";
+        var contained_in = "";
+        if (s.SS_Locus_Interaction[0] == "True") {
+            intersects = "&#x2713;";
+        } else if (s.SS_Locus_Interaction[0] == "Unknown") {
+            intersects = "-";
+        } else {
+            intersects = "&#x2717;";
+        }
+
+        if (s.SS_Locus_Interaction[1] == "True") {
+            contained_in = "&#x2713;";
+        } else if (s.SS_Locus_Interaction[1] == "Unknown") {
+            contained_in = "-";
+        } else {
+            contained_in = "&#x2717;";
+        }
 
         let new_row = String.raw`
                     <tr>
@@ -150,7 +193,8 @@ async function filter_data() {
                         <td>\(${s.Harashita_Slope.toString().split(',').join('/')}\)</td>
                         <td>[${TL}]</td>
                         <td>${String(s.Indecomposable).charAt(0).toUpperCase() + String(s.Indecomposable).slice(1)}</td>
-                        <td>${s.SS_Locus_Interaction}</td>`;
+                        <td>${intersects}</td>
+                        <td>${contained_in}</td>`;
         
         if (draw_matrices){
             let F_matrix = String.raw`\[\begin{array}{|${"c".repeat(Number(s.q))}|}${s.F_Matrix.split(',').join('&').split(';').join('\\\\')}\end{array}\]`;

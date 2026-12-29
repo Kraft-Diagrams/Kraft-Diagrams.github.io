@@ -77,12 +77,27 @@ async function filter_data() {
       if (interaction == "all") {
         return true;
       }
-      if (element[1].SS_Locus_Interaction == null) {
-        return false;
-      }
-      if (interaction == element[1].SS_Locus_Interaction.toString()) {
+
+      if (interaction == "Disjoint" && element[1].SS_Locus_Interaction[0] == "False") {
         return true;
       }
+
+      if (interaction == "Contained In" && element[1].SS_Locus_Interaction[1] == "True") {
+        return true;
+      }
+
+      if (interaction == "Not Contained" && element[1].SS_Locus_Interaction[1] == "False") {
+        return true;
+      }
+
+      if (interaction == "Intersects" && element[1].SS_Locus_Interaction[0] == "True") {
+        return true;
+      }
+
+      if (interaction == "Intersection Unknown" && element[1].SS_Locus_Interaction[0] == "Unknown") {
+        return true;
+      }
+
       return false;
     }),
   );
@@ -110,7 +125,7 @@ async function filter_data() {
         }
       }
       return false;
-    })
+    }),
   );
 
   var draw_unitary = document.getElementById("display_unitary").checked;
@@ -124,7 +139,8 @@ async function filter_data() {
                 <th>Weyl Coset (Right) <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The inverse of the left minimal length coset</span></div></th>
                 <th>Harashita Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The first slope of the generic Newton Polygon in \(A_q\). It serves as a lower bound for the first slope in any Newton Polygon in \(M(q-b, b)_{\gamma}.\)</span></div></th>
                 <th>TL Slope <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The slope sequence of the Newton Polygon associated with the tautological lift.</span></div></th>
-                <th>SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">The interaction between the given stratum and the Super Singular Locus. Interactions are determined using both the Harashita Slope and TL Slopes.</span></div></th>
+                <th>Intersects<br>the SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">"Intersects" means that the EO stratum and the supersingular locus have nonempty intersection, but makes no further comment.</span></div></th>
+                <th>Contained In<br>the SS Locus <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">"Contained in" means the EO stratum is contained in the supersingular locus; "Not Contained" means the EO stratum intersects but is not contained in the supersingular locus.</span></div></th>
                 <th>Indecomposable <div class="tooltip"><i class="fa fa-question-circle"></i><span class="tooltiptext">Indicates whether the polarized \(BT_1\) module associated to \(M(q-b, b)_{\gamma}\) is indecomposable.</span></div></th>`;
 
   if (draw_unitary) {
@@ -135,9 +151,10 @@ async function filter_data() {
 
   // Fill in the table
   Object.entries(filtered_strata).forEach(([EO_Type, Properties]) => {
-
     // I only want to first half of the EO Type, because the second half I can base on the symmetry property
-    var Elem_Seq = EO_Type.split(",").slice(0, Math.ceil(EO_Type.split(`,`).length) / 2).join(", ");
+    var Elem_Seq = EO_Type.split(",")
+      .slice(0, Math.ceil(EO_Type.split(`,`).length) / 2)
+      .join(", ");
 
     var TL = Properties.TL_Slopes.toString()
       .split(`,`)
@@ -145,6 +162,24 @@ async function filter_data() {
       .split(`^`)
       .join(`)^{`);
     TL = String.raw`\((${TL}}\)`;
+
+    var intersects = "";
+    var contained_in = "";
+    if (Properties.SS_Locus_Interaction[0] == "True") {
+      intersects = "&#x2713;";
+    } else if (Properties.SS_Locus_Interaction[0] == "Unknown") {
+      intersects = "-";
+    } else {
+      intersects = "&#x2717;";
+    }
+
+    if (Properties.SS_Locus_Interaction[1] == "True") {
+      contained_in = "&#x2713;";
+    } else if (Properties.SS_Locus_Interaction[1] == "Unknown") {
+      contained_in = "-";
+    } else {
+      contained_in = "&#x2717;";
+    }
 
     var table_row = String.raw`
               <td>${Number(EO_Type.split(",").length / 2)}</td>
@@ -155,7 +190,8 @@ async function filter_data() {
               <td>[${Properties.Weyl_Complement.split(",").join(", ")}]</td>
               <td>\(${Properties.HS_Slope.toString().split(",").join("/")}\)</td>
               <td>[${TL}]</td>
-              <td>${Properties.SS_Locus_Interaction}</td>
+              <td>${intersects}</td>
+              <td>${contained_in}</td>
               <td>${String(Properties.Indecomposable).charAt(0).toUpperCase() + String(Properties.Indecomposable).slice(1)}</td>`;
     if (draw_unitary) {
       if (Properties.Unitary_Signatures.length == 0) {

@@ -122,6 +122,19 @@ def create_diagram(weyl_coset):
 # The dimension of the stratum is the sum of the values in the elementary sequence
 def stratum_dim(elem_seq):
     return sum(elem_seq[:len(elem_seq)//2])
+
+def SSLocus_Interaction(TL_Slopes, HS_Slope):
+    contained_in = "False"
+    intersects = "False"
+    if HS_Slope == (1, 2): # If the Harashita Slope is 1/2, then it is contained in. Otherwise, it is not.
+        contained_in = "True"
+        intersects = "True"
+    elif len(TL_Slopes) == 1: # If the TL Slopes are all 1/2, but the Harashita Slope isn't, it implies intersection, but not containment
+        intersects = "True"
+    elif TL_Slopes[0][0] != "0": # If the TL Slopes are not all 1/2, and the Harashita Slope isn't 1/2, and there isn't a 0 in the TL Slopes, then we don't know if it intersects
+        intersects = "Unknown"
+    
+    return [intersects, contained_in]
         
 
 # Generate information for all possible Elementary Sequences in Ag
@@ -150,7 +163,7 @@ def generate_Ag(g):
         weyl_coset, words = Weyl_to_Words(EO_type)
         HS_Slope = kraft_diagrams.Harashita_Slope(EO_type)
         TL_Slopes = kraft_diagrams.TL_slope(words)
-        SSL_Interaction = kraft_diagrams.SSLocus_Interaction(TL_Slopes, HS_Slope)
+        SSL_Interaction = SSLocus_Interaction(TL_Slopes, HS_Slope)
         Indecomposable = is_indecomposable(words)
         
         # Weyl Group Coset Complement
